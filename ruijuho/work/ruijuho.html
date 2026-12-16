@@ -9257,6 +9257,38 @@ const MK="rj-memo";
 let M={}; try{ M=JSON.parse(localStorage.getItem(MK)||"{}")||{} }catch(e){ M={} }
 function saveM(){ try{ localStorage.setItem(MK,JSON.stringify(M)); return true }catch(e){ return false } }
 const mlist=()=>Object.entries(M).filter(([k,v])=>v&&v.text&&v.text.trim());
+// 削除は空のメモ（text:""）として時刻つきで残す（端末間で「消した」ことを伝えるため）
+function setM(k,text,info){ const o=M[k]||{}; M[k]={...o,...(info||{}),text:text.trim()?text:"",t:Date.now()}; saveM(); push(k); mcount(); }
+// ---- 端末間の共有（claude.ai の画面で開いたときだけ。GitHub Pages ではこの端末のみ） ----
+const SY={col:null,state:"local",ch:{}};
+const SAFE=k=>k.replace(/\|/g,":").replace(/[^A-Za-z0-9_\-.~:@+]/g,"_");
+function syncText(){ return {local:"保存先：この端末のブラウザ（Claude の画面でこのアプリを開くと、メモが全端末で共有されます）",connecting:"共有の準備中…",synced:"保存先：claude.ai（Claude にログインした全端末で自動共有）",offline:"共有先に接続できません。メモはこの端末に保存され、つながったときに共有されます"}[SY.state] }
+function setSync(st){ SY.state=st; const el=$("#msync"); if(el) el.textContent=syncText(); }
+function push(k){ if(!SY.col||!M[k]) return; const v=M[k];
+  const body={key:k,text:v.text||"",t:v.t||Date.now(),id:v.id||"",a:v.a||"",label:v.label||""};
+  SY.ch[k]=(SY.ch[k]||Promise.resolve()).then(()=>SY.col.doc(SAFE(k)).set(body)).catch(()=>setSync("offline")); }
+function refreshMemo(keys){
+  keys.forEach(k=>{ const b=boxOf(k); if(b&&!b.querySelector("textarea")) b.outerHTML=mbox(k) });
+  mcount(); if(tab==="memo") $("#nav").innerHTML=navHTML(); if(location.hash==="#memos") renderMemos(); }
+async function initSync(){
+  let use=null; try{ use=window.claude&&window.claude.use } catch(e){}
+  if(!use) return; setSync("connecting");
+  let db=null,user=null,uid=null;
+  try{ [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]); uid=user&&await user.id() }catch(e){}
+  if(!db||!uid){ setSync("local"); return }
+  let col; try{ col=db.collection("data/users/"+uid) }catch(e){ setSync("local"); return }
+  let first=true; const timer=setTimeout(()=>{ if(SY.state==="connecting") setSync("offline") },10000);
+  col.onSnapshot(snap=>{
+    const changed=[], remote=new Map();
+    snap.docs.forEach(d=>{ const v=d.data(); if(!v||typeof v.key!=="string") return; remote.set(v.key,v);
+      const lt=M[v.key]?(M[v.key].t||0):0;
+      if((v.t||0)>lt){ M[v.key]={text:String(v.text||""),t:v.t,id:String(v.id||""),a:String(v.a||""),label:String(v.label||"")}; changed.push(v.key) } });
+    if(changed.length){ saveM(); refreshMemo(changed) }
+    if(!snap.metadata.fromCache){ clearTimeout(timer); SY.col=col; setSync("synced");
+      if(first){ first=false; // この端末にだけある・この端末のほうが新しいメモを送る
+        Object.entries(M).forEach(([k,v])=>{ const r=remote.get(k); if(r?(r.t||0)<(v.t||0):!!(v.text&&v.text.trim())) push(k) }) } }
+  },()=>{ clearTimeout(timer); setSync("offline") });
+}
 function mcount(){ const n=mlist().length; const b=$("#memotab"); if(b) b.textContent=n?`メモ（${n}）`:"メモ"; }
 // k=キー, id=方剤/序跋のid, a=頁内の位置, label=場所の名前
 function mk(k,id,a,label){ return ` data-mk="${esc(k)}" data-mid="${esc(id)}" data-ma="${esc(a)}" data-ml="${esc(label)}"` }
@@ -9271,18 +9303,17 @@ function openEd(k,src){
   const ta=b.querySelector("textarea"), st=b.querySelector(".st"); let tm;
   const info=src?{id:src.dataset.mid,a:src.dataset.ma,label:src.dataset.ml}:{id:v.id,a:v.a,label:v.label};
   ta.addEventListener("input",()=>{ clearTimeout(tm); tm=setTimeout(()=>{
-    const text=ta.value; if(text.trim()) M[k]={text,t:Date.now(),...info}; else delete M[k];
-    st.textContent=saveM()?"保存しました":"保存できませんでした（ブラウザの設定を確認）"; mcount(); },350) });
+    setM(k,ta.value,info); st.textContent=SY.state==="synced"?"保存しました（全端末に共有）":"保存しました"; },500) });
   ta.focus();
 }
 function closeEd(k){ const b=boxOf(k); if(!b) return; const ta=b.querySelector("textarea");
-  if(ta){ const text=ta.value; if(text.trim()){ if(!M[k]||M[k].text!==text){ const o=M[k]||{}; M[k]={...o,text,t:Date.now()} } } else delete M[k]; saveM(); mcount(); }
+  if(ta){ const text=ta.value; const cur=M[k]?M[k].text||"":""; if((text.trim()?text:"")!==cur) setM(k,text); }
   b.outerHTML=mbox(k); }
 function renderMemos(){
   const L=mlist(); const order=new Map([...F.filter(f=>f.where==="前"),...D,...F.filter(f=>f.where==="後")].map((x,i)=>[x.id,i]));
   L.sort((a,b)=>((order.get(a[1].id)??999)-(order.get(b[1].id)??999))||String(a[0]).localeCompare(String(b[0])));
   let h=`<div class="page"><h2>メモ一覧<small>${L.length}件</small></h2>
-  <p class="mnote">本文・頭注・東洞按などをタップ（クリック）すると、その下にメモを書けます。メモはこの端末のブラウザの中だけに保存されます。スマホとパソコンで共有したいときや、念のための控えには「書き出し」「読み込み」を使ってください（読み込みは手元のメモと合わせ、同じ場所は新しいほうを残します）。</p>
+  <p class="mnote">本文・頭注・東洞按などをタップ（クリック）すると、その下にメモを書けます。控えや、ホーム画面のアプリとのあいだで移すときは「書き出し」「読み込み」を使ってください（読み込みは手元のメモと合わせ、同じ場所は新しいほうを残します）。</p><p class="mnote" id="msync">${esc(syncText())}</p>
   <div class="mtool"><button type="button" data-mexport>書き出し（ファイル保存）</button><label>読み込み<input type="file" accept=".json,application/json" data-mimport hidden></label><button type="button" data-mcopy>テキストでコピー</button><span class="small" id="mmsg"></span></div>`;
   h+=L.length?L.map(([k,v])=>`<div class="mitem"><a href="#${esc(v.id)}" data-goto="${esc(v.id)}" data-anchor="${esc(v.a||"")}">${esc(v.label||k)}</a> <span class="small">${fmtT(v.t)}</span><div class="mv">${esc(v.text)}</div></div>`).join(""):`<p class="small">まだメモはありません。</p>`;
   $("#page").innerHTML=h+"</div>";
@@ -9300,7 +9331,7 @@ async function mexport(){
 }
 function mimport(file){
   const r=new FileReader(); r.onload=()=>{ let n=0; try{ const j=JSON.parse(r.result); const src=j.memos||j;
-    for(const [k,v] of Object.entries(src)){ if(!v||!v.text) continue; if(!M[k]||(v.t||0)>(M[k].t||0)){ M[k]=v; n++ } }
+    for(const [k,v] of Object.entries(src)){ if(!v||!v.text) continue; if(!M[k]||(v.t||0)>(M[k].t||0)){ M[k]=v; n++; push(k) } }
     saveM(); mcount(); renderMemos(); $("#mmsg").textContent=`${n}件を読み込みました`; }catch(e){ $("#mmsg").textContent="読み込めませんでした（形式が違います）" } };
   r.readAsText(file);
 }
@@ -9410,7 +9441,7 @@ document.addEventListener("click",ev=>{
     if(matchMedia("(max-width:760px)").matches){ $("#nav").classList.add("open"); $("#navbtn").setAttribute("aria-expanded","true"); $("#navbtn").textContent="目次を閉じる" } return }
   const mt=ev.target;
   if(mt.closest("[data-mclose]")){ closeEd(mt.closest(".memo").dataset.mbox); return }
-  if(mt.closest("[data-mdel]")){ const k=mt.closest(".memo").dataset.mbox; if(confirm("このメモを削除しますか？")){ delete M[k]; saveM(); mcount(); boxOf(k).outerHTML=mbox(k) } return }
+  if(mt.closest("[data-mdel]")){ const k=mt.closest(".memo").dataset.mbox; if(confirm("このメモを削除しますか？")){ setM(k,""); boxOf(k).outerHTML=mbox(k) } return }
   if(mt.closest("[data-medit]")){ openEd(mt.closest("[data-medit]").dataset.medit); return }
   if(mt.closest("[data-mexport]")){ mexport(); return }
   if(mt.closest("[data-mcopy]")){ const s=mlist().map(([k,v])=>`■${v.label||k}（${fmtT(v.t)}）\n${v.text}`).join("\n\n");
@@ -9429,7 +9460,7 @@ document.addEventListener("click",ev=>{
 $("#q").addEventListener("input",e=>search(e.target.value));
 document.addEventListener("change",ev=>{ const f=ev.target.closest&&ev.target.closest("[data-mimport]"); if(f&&f.files[0]){ mimport(f.files[0]); f.value="" } });
 window.addEventListener("storage",ev=>{ if(ev.key===MK){ try{ M=JSON.parse(ev.newValue||"{}")||{} }catch(e){} mcount() } });
-mcount();
+mcount(); initSync();
 $("#navbtn").addEventListener("click",()=>{const n=$("#nav"),o=!n.classList.contains("open");n.classList.toggle("open",o);$("#navbtn").setAttribute("aria-expanded",o);$("#navbtn").textContent=o?"目次を閉じる":"目次を開く"});
 window.addEventListener("hashchange",()=>render(location.hash.slice(1)));
 render(location.hash.slice(1)||(D[0]&&D[0].id));
