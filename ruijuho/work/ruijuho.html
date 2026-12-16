@@ -9287,10 +9287,15 @@ function renderMemos(){
   h+=L.length?L.map(([k,v])=>`<div class="mitem"><a href="#${esc(v.id)}" data-goto="${esc(v.id)}" data-anchor="${esc(v.a||"")}">${esc(v.label||k)}</a> <span class="small">${fmtT(v.t)}</span><div class="mv">${esc(v.text)}</div></div>`).join(""):`<p class="small">まだメモはありません。</p>`;
   $("#page").innerHTML=h+"</div>";
 }
-function mexport(){
-  const blob=new Blob([JSON.stringify({app:"ruijuho",version:1,exported:new Date().toISOString(),memos:M},null,1)],{type:"application/json"});
-  const a=document.createElement("a"); const d=new Date();
-  a.href=URL.createObjectURL(blob); a.download=`類聚方広義メモ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}.json`;
+// claude.ai の画面内ではブラウザのダウンロードが使えないので、その保存機能を使う（GitHub Pages では通常のダウンロード）
+let DLP=null; try{ if(window.claude&&window.claude.use) DLP=window.claude.use("downloads").catch(()=>null) }catch(e){}
+async function mexport(){
+  const data=JSON.stringify({app:"ruijuho",version:1,exported:new Date().toISOString(),memos:M},null,1);
+  const d=new Date(); const filename=`類聚方広義メモ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}.json`;
+  const dl=DLP?await DLP:null;
+  if(dl){ try{ await dl.save({filename,data}); $("#mmsg").textContent="書き出しました" }catch(e){ $("#mmsg").textContent="書き出しを取りやめました" } return }
+  const blob=new Blob([data],{type:"application/json"}); const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=filename;
   document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 }
 function mimport(file){
