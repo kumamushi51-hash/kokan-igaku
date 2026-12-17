@@ -172,6 +172,9 @@ a.tag{text-decoration:none;color:inherit}
 <div id="zoom" hidden></div>
 <footer>底本：『腹証奇覧』稲葉克（文礼）著・『腹証奇覧翼』和久田叔虎著（京都大学附属図書館所蔵 富士川文庫）。画像は <a href="https://rmda.kulib.kyoto-u.ac.jp/item/rb00004916" target="_blank" rel="noopener">京都大学貴重資料デジタルアーカイブ</a>（出典：京都大学附属図書館。腹証図は同画像から切り出したもの）。本文の読み・現代語訳は学習用の試訳です。</footer>
 <script>
+/*__MEMO__*/
+</script>
+<script>
 /*__DATA__*/
 </script>
 <script>
@@ -394,6 +397,7 @@ function search(q){
     e.paras.forEach((p,i)=>{ if(test(p.kaki+p.yaku)) hits.push({e,where:p.head||"本文",text:p.yaku,a:`p-${i+1}`}) });
     (e.tochu||[]).forEach((t,i)=>{ if(test(t.kaki+t.yaku)) hits.push({e,where:"頭注",text:t.yaku,a:`t-${i+1}`}) });
   });
+  KKMemo.search(test).forEach(m=>hits.push({e:{id:m.id,title:m.label},where:"メモ",text:m.text,a:m.a}));
   const seen=new Set(); const uniq=hits.filter(h=>{const k=h.e.id+h.where+h.text.slice(0,20); if(seen.has(k))return false; seen.add(k); return true});
   const mark=s=>{ let h=esc(s.length>130?snip(s,ts):s); ts.forEach(t=>{ if(t) h=h.split(esc(t)).join(`<mark>${esc(t)}</mark>`) }); return h };
   box.hidden=false;
@@ -421,5 +425,16 @@ document.addEventListener("click",ev=>{
 $("#q").addEventListener("input",e=>search(e.target.value));
 $("#navbtn").addEventListener("click",()=>{const n=$("#nav"),o=!n.classList.contains("open");n.classList.toggle("open",o);$("#navbtn").setAttribute("aria-expanded",o);$("#navbtn").textContent=o?"目次を閉じる":"目次を開く"});
 window.addEventListener("hashchange",()=>render(location.hash.slice(1)));
+// メモ（共通の仕組み shared/memo.js）
+const firstText=(el,sel)=>{ const x=el.querySelector(sel); return x?(x.firstChild&&x.firstChild.nodeType===3?x.firstChild.textContent:x.textContent).trim():"" };
+KKMemo.init({app:"fukusho",title:"腹証奇覧",lsKey:"fk-memo",page:"#page",
+  pageInfo:()=>{ const h=location.hash.slice(1); if(["about","shoken","kensaku"].includes(h)) return null;
+    const e=D.find(x=>x.id===h)||D.find(x=>x.kind==="方剤")||D[0]; return e&&{id:e.id,title:e.title} },
+  order:()=>D.map(e=>e.id),
+  goto:(id,a)=>{ history.replaceState(null,"","#"+id); render(id); requestAnimationFrame(()=>{ const el=a&&document.getElementById(a); (el||$("#page")).scrollIntoView() }) },
+  blocks:[
+    {sel:"#s-hon .para",name:"p",label:(el,i)=>firstText(el,"h4")||`本文${i+1}`},
+    {sel:"#s-tc .tc",name:"t",label:el=>"頭注・"+firstText(el,".h")},
+  ]});
 render(location.hash.slice(1)||((D.find(x=>x.kind==="方剤")||D[0])||{}).id);
 </script>

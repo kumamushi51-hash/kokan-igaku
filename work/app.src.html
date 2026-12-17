@@ -133,6 +133,9 @@ section>h3{font-family:var(--f-disp);font-size:19px;margin:0 0 12px;padding-bott
 </div>
 
 <script>
+/*__MEMO__*/
+</script>
+<script>
 /*__DATA__*/
 const D = window.KOKAN_DATA;
 // 現代語 → 古典語の対応（検索の言い換え）
@@ -247,6 +250,7 @@ function search(q){
     if(e.fukusho&&test(e.fukusho.text)) hits.push({e,where:"腹証",text:e.fukusho.text,anchor:"s-fuku"});
     (e.yumoto||[]).forEach(y=>{ if(test(y.text)) hits.push({e,where:`求真の論・${y.head}`,text:y.text,anchor:"s-ym"}) });
   });
+  KKMemo.search(test).forEach(m=>hits.push({e:{id:m.id,title:m.label},where:"メモ",text:m.text,anchor:m.a}));
   const mark=s=>{ let h=esc(s.length>120?snip(s,ts):s); ts.forEach(t=>{ if(t) h=h.split(esc(t)).join(`<mark>${esc(t)}</mark>`) }); return h };
   box.hidden=false;
   box.innerHTML=`<h2>「${esc(q)}」の検索結果 ${hits.length}件${ts.length>1?`<span class="small">（${esc(ts.slice(0,8).join("・"))} を含めて検索）</span>`:""}</h2>`+
@@ -281,4 +285,21 @@ window.addEventListener("hashchange",()=>render(location.hash.slice(1)));
 render(location.hash.slice(1)||"v1-keishito");
 document.querySelectorAll(".jo").forEach(el=>applyMode(el,modePref));
 const _r=render; render=function(id){_r(id);document.querySelectorAll(".jo").forEach(el=>applyMode(el,modePref))};
+// メモ（共通の仕組み shared/memo.js）
+const curE=()=>{ const h=location.hash.slice(1); return D.find(x=>x.id===h)||D.find(x=>x.id==="v1-keishito")||D[0] };
+const firstText=(el,sel)=>{ const x=el.querySelector(sel); return x?(x.firstChild&&x.firstChild.nodeType===3?x.firstChild.textContent:x.textContent).trim():"" };
+KKMemo.init({app:"kokan",title:"皇漢医学",lsKey:"kk-memo",page:"#page",
+  pageInfo:()=>{ const e=curE(); return e&&{id:e.id,title:e.title} },
+  order:()=>D.map(e=>e.id),
+  goto:(id,a)=>{ reading(true); location.hash=id; render(id); requestAnimationFrame(()=>{ const el=a&&document.getElementById(a); (el||$("#page")).scrollIntoView() }) },
+  blocks:[
+    {sel:"#s-ym details.yumoto",name:"ym",label:el=>"求真の論・"+firstText(el,"summary")},
+    {sel:"#s-houzai .houzai",name:"ho",label:()=>"処方"},
+    {sel:"#s-jo .jo",name:"jo",label:(el,i)=>`第${i+1}条`},
+    {sel:"#s-jo .jo details.yumoto",name:"jy",label:el=>firstText(el.closest(".jo"),".no")+"の求真註"},
+    {sel:"#s-fuku .box",name:"fk",label:()=>"腹証"},
+    {sel:"#s-kagen .kg",name:"kg",label:el=>"加減方・"+firstText(el,"b")},
+    {sel:"#s-sp .sp",name:"sp",label:el=>"論説・"+firstText(el,".who")},
+    {sel:"#s-case .case",name:"cs",label:(el,i)=>`症例${i+1}・`+firstText(el,"b")},
+  ]});
 </script>

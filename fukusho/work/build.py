@@ -6,7 +6,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 src=open('app.src.html').read()
 def key(f): return [int(t) if t.isdigit() else t for t in re.split(r'([0-9]+)', f)]
 data="\n".join(open(f).read() for f in sorted(glob.glob('data/data_*.js'), key=key))
-body=src.replace('/*__DATA__*/',data)
+body=src.replace('/*__DATA__*/',data).replace('/*__MEMO__*/',open('../../shared/memo.js').read())
 open('fukusho.html','w').write(body)
 ver=time.strftime('%Y%m%d%H%M')
 head='''<!doctype html>
