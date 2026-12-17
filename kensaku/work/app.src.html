@@ -60,7 +60,11 @@ textarea{width:100%;min-height:220px;font:15px/1.7 inherit;padding:10px;border:1
 .res .meta{font-size:12px;color:var(--sub)}
 .res .body{border-top:1px solid var(--line);padding:10px}
 .bk{display:inline-block;font-size:11px;border-radius:4px;padding:0 5px;color:#fff;margin-right:3px}
-.bk.R{background:var(--R)}.bk.K{background:var(--K)}.bk.F{background:var(--F)}.bk.J{background:#6b4f7a}
+.bk.R{background:var(--R)}.bk.K{background:var(--K)}.bk.F{background:var(--F)}.bk.J{background:#6b4f7a}.bk.S{background:#2c2416}
+.sho{font-size:13px;background:#f5f0eb;border:1px solid #e0d6c8;border-radius:8px;padding:8px 10px;margin:8px 0}
+.sho .row{margin:3px 0}.sho .lb{display:inline-block;min-width:3.5em;color:var(--sub);font-size:12px}
+.path{font-size:12px;margin:3px 0;color:#4a3f30}.path b{color:var(--ink)}
+.kb{cursor:pointer;color:var(--acc);text-decoration:underline dotted}
 .cs{font-size:13px;margin:4px 0;padding:6px 8px;background:#f7f4fa;border-radius:6px}
 .cs .eff{font-weight:600}.cs .eff.ng{color:#999}
 .bk.off{background:#ccc}
@@ -102,7 +106,7 @@ textarea{width:100%;min-height:220px;font:15px/1.7 inherit;padding:10px;border:1
 <body>
 <header>
   <h1>漢方 統合検索</h1>
-  <div class="sub">腹証奇覧・類聚方広義・皇漢医学から、所見に合う方剤を探す（参考用）</div>
+  <div class="sub">傷寒論・金匱要略・腹証奇覧・類聚方広義・皇漢医学・症例報告から、所見に合う方剤を探す（参考用）</div>
   <nav>
     <button data-tab="case" class="on">症例文</button>
     <button data-tab="find">所見<span class="cnt" id="ncnt">0</span></button>
@@ -198,13 +202,18 @@ textarea{width:100%;min-height:220px;font:15px/1.7 inherit;padding:10px;border:1
     <h3>点数のつけ方</h3>
     <ul class="note">
       <li>一致した所見ごとに「その所見が方剤を絞り込む力」×「分類の重み」×「載っている本の数」を足します。多くの方剤に共通する所見（動悸・嘔吐など）は軽く、少数の方剤に特有の所見（小腹急結など）は重くなります。</li>
-      <li>分類の重み：腹証 1.5、脈 1.3、病名・状況 0.6、証（術者の判断）0.8、そのほか 1.0。本の数：2冊なら ×1.3、3冊なら ×1.6（日本東洋医学雑誌の症例報告も1冊として数えます）。</li>
+      <li>分類の重み：腹証 1.5、脈 1.3、病名・状況 0.6、証（術者の判断）0.8、そのほか 1.0。本の数：2冊なら ×1.3、3冊なら ×1.6（傷寒論・金匱要略フローチャートと日本東洋医学雑誌の症例報告も、それぞれ1冊として数えます）。</li>
       <li>腹証の左右：入力と本の記載が同じ側なら ×1.2、反対側だけなら ×0.6。</li>
       <li>★（主訴）を付けた所見は ×2。脈が条文の書き下しにしか出てこない場合は ×0.6（条件の違う条文の脈も拾うため）。</li>
       <li>「薄白苔」「淡紅舌」など正常の表現は所見として拾いません。</li>
       <li>記載の多い方剤が何にでも当たらないよう、方剤ごとの所見の数で少し割り引きます。</li>
       <li>入力した所見が方剤の禁忌に当たると警告を出し、点数を下げます。</li>
       <li>「エキス」の印＝保険診療で処方できる医療用エキス製剤がある方剤（PMDA の医療用医薬品情報で確認、2026年11月）。名前が違う場合は製剤名を併記（例：八味丸→八味地黄丸）。製剤の生薬の分量は古典の処方と異なることがあります。</li>
+    </ul>
+    <h3>傷寒論・金匱要略（傷）</h3>
+    <ul class="note">
+      <li>先生作成の「傷寒論・金匱要略 方剤選択フローチャート」から、各方剤の主証・主治・原文（主条文）と、フローチャートで方剤に至る分岐の条件を根拠に加えています（<span id="nChart"></span> 方剤）。</li>
+      <li>方剤を開くと、主証・原文・鑑別（鑑別の方剤名を押すとその方剤へ）・フローの道筋・現代の応用を表示し、チャートの該当方剤へ飛べます。</li>
     </ul>
     <h3>症例報告（誌）</h3>
     <ul class="note">
@@ -241,8 +250,8 @@ const FD={}; D.findings.forEach(f=>FD[f.id]=f);
 const CAT={}; D.cats.forEach(([k,l])=>CAT[k]=l);
 const M=X.makeMatcher(D.findings);
 const BASE=/github\.io$/.test(location.hostname)?'../':'https://kumamushi51-hash.github.io/kokan-igaku/';
-const BOOKURL={R:BASE+'ruijuho/',K:BASE,F:BASE+'fukusho/'};
-const BN={R:'類聚方広義',K:'皇漢医学',F:'腹証奇覧',J:'日本東洋医学雑誌'}, BS={R:'類',K:'皇',F:'腹',J:'誌'};
+const BOOKURL={R:BASE+'ruijuho/',K:BASE,F:BASE+'fukusho/',S:BASE+'shokan/'};
+const BN={R:'類聚方広義',K:'皇漢医学',F:'腹証奇覧',J:'日本東洋医学雑誌',S:'傷寒論・金匱要略'}, BS={R:'類',K:'皇',F:'腹',J:'誌',S:'傷'};
 const LATERAL=new Set(['ab_kyokyo','ab_fukuchokukin','ab_saiho_atsutsu','ab_saihoki']);
 
 // ---- 状態（端末の中だけ。保存しない）
@@ -427,9 +436,10 @@ function rank(){ return FORMS.map(scoreOne).filter(r=>r.hits.length).sort((a,b)=
 
 // ---- 結果
 function extBadge(f){ if(!f.ext) return ''; return `<span class="ext" title="保険診療で処方できる医療用エキス製剤あり">エキス${f.ext!==f.name?'：'+esc(f.ext):''}</span>`; }
-function bookBadges(f){ return ['F','R','K','J'].map(b=>`<span class="bk ${f.books[b].length?b:'off'}" title="${BN[b]}">${BS[b]}</span>`).join(''); }
+function bookBadges(f){ return ['S','F','R','K','J'].map(b=>`<span class="bk ${f.books[b].length?b:'off'}" title="${BN[b]}">${BS[b]}</span>`).join(''); }
 function linkHTML(f){
   const a=[];
+  for(const r of (f.books.S||[])) a.push(`<a href="${BOOKURL.S}#f=${encodeURIComponent(r.id)}" target="_blank" rel="noopener">傷寒論・金匱要略フローチャート：${esc(r.title)}</a>`);
   for(const b of ['F','R','K']) for(const r of f.books[b]) a.push(`<a href="${BOOKURL[b]}#${encodeURIComponent(r.id)}" target="_blank" rel="noopener">${BN[b]}：${esc(r.title)}</a>`);
   for(const [b,id,title] of f.fu) a.push(`<a href="${BOOKURL[b]}#${encodeURIComponent(id)}" target="_blank" rel="noopener">${BN[b]}（附）：${esc(title)}</a>`);
   return `<div class="links">${a.join('')}</div>`;
@@ -444,6 +454,24 @@ function missing(f,n){
   return Object.keys(f.ev).filter(fid=>!S.sel[fid] && FD[fid].cat!=='dx').map(fid=>({fid,w:idf(fid)*(CATW[FD[fid].cat]||1)*(1+0.3*(booksOf(f.ev[fid]).length-1))}))
     .sort((a,b)=>b.w-a.w).slice(0,n);
 }
+// 傷寒論・金匱要略フローチャートの要点（主証・原文・鑑別・フローの位置・現代の応用）
+const FKEY={}; D.formulas.forEach(f=>{ FKEY[f.name]=f.key; (f.alias||[]).forEach(a=>FKEY[a]=f.key); });
+function kbLink(txt){ // 鑑別欄の方剤名を、この方剤の画面へのリンクにする
+  return esc(txt).split('｜').map(seg=>{ const nm=seg.replace(/[（(].*$/,'').replace(/^※.*/,'').trim(); const k=FKEY[nm]||FKEY[X.norm(nm)];
+    return k?seg.replace(esc(nm),`<span class="kb" data-form="${esc(k)}">${esc(nm)}</span>`):seg; }).join('｜');
+}
+function shoHTML(f){
+  const d=f.sho; if(!d) return '';
+  let h=`<div class="sho"><div class="row"><span class="bk S">傷</span><b>傷寒論・金匱要略</b> <span class="kbd">${esc((d.chapters||[]).join('・'))}</span></div>`;
+  if(d.cond) h+=`<div class="row"><span class="lb">主証</span>${esc(d.cond)}</div>`;
+  if(d.shuchi) h+=`<div class="row"><span class="lb">主治</span>${esc(d.shuchi)}</div>`;
+  if(d.genmon) h+=`<div class="row"><span class="lb">原文</span>${esc(d.genmon)}</div>`;
+  if(d.kanbetsu) h+=`<div class="row"><span class="lb">鑑別</span>${kbLink(d.kanbetsu)}</div>`;
+  if(f.paths&&f.paths.length){ h+=`<div class="row"><span class="lb">フロー</span></div>`+f.paths.slice(0,4).map(p=>`<div class="path"><a href="${BOOKURL.S}#f=${encodeURIComponent(p.dk)}" target="_blank" rel="noopener">${esc(p.chap)}｜${esc(p.hdr)}</a>：${p.steps.map(esc).join(' › ')} → <b>${esc(p.name)}</b> ${esc(p.sect||'')}${p.cond?'（'+esc(p.cond)+'）':''}</div>`).join(''); }
+  if(d.modern) h+=`<div class="row"><span class="lb">現代</span>${esc(d.modern)}</div>`;
+  return h+'</div>';
+}
+function bindKb(root){ root.querySelectorAll('[data-form]').forEach(el=>el.onclick=(e)=>{ e.stopPropagation(); tab('form'); showForm(el.dataset.form); }); }
 function casesHTML(f){
   if(!f.cases||!f.cases.length) return '';
   return `<h3>症例報告（日本東洋医学雑誌）</h3>`+f.cases.map(c=>`<div class="cs"><span class="eff ${c.eff==='無効'?'ng':''}">${esc(c.eff)}</span>　${esc(c.pt)}・${esc(c.dx)}${c.note?'<span class="kbd">（'+esc(c.note)+'）</span>':''}<br><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a> <span class="kbd">${esc(c.cite)}</span></div>`).join('')+'<p class="note">抄録にもとづいて事実だけを抜き出しています。詳しくは論文をご覧ください。</p>';
@@ -452,6 +480,7 @@ function detailHTML(r){
   const f=r.f;
   let h='';
   if(f.herbs) h+=`<div class="note">構成：${esc(f.herbs)}</div>`;
+  h+=shoHTML(f);
   if(f.shuchi) h+=`<div style="margin:6px 0"><span class="bk R">類</span><b>主治</b> ${esc(f.shuchi)}</div>`;
   if(r.contra&&r.contra.length) h+=`<div class="warn">⚠ 禁忌の記載に当たる所見：${r.contra.map(fid=>esc(FD[fid].label)+'（'+f.contra[fid].map(c=>esc(c[2])).join('、')+'）').join('、')}</div>`;
   if(r.hits){
@@ -479,6 +508,7 @@ function renderResults(){
       <div class="body" ${S.open===k?'':'hidden'}>${S.open===k?detailHTML(r):''}</div></div>`;
   }).join('');
   $$('#resList .res .top').forEach(el=>el.onclick=()=>{ const k=el.parentNode.dataset.k; S.open=S.open===k?null:k; renderResults(); if(S.open) el.scrollIntoView({block:'start'}); });
+  bindKb($('#resList'));
   $$('#resList [data-add]').forEach(el=>el.onclick=()=>{ S.sel[el.dataset.add]={side:'',src:'m'}; updCnt(); renderResults(); });
   $$('.cmpc').forEach(c=>c.onchange=()=>{ const k=c.dataset.k; if(c.checked){ if(S.cmp.size>=4){c.checked=false;alert('比較は4方剤まで');return;} S.cmp.add(k);} else S.cmp.delete(k); updCmp(); });
   updCmp();
@@ -513,6 +543,7 @@ function showForm(k){
   let h=`<div class="card"><h2>${esc(f.name)} <span class="yomi">${esc(f.yomi)}</span> ${bookBadges(f)}${extBadge(f)}</h2>`;
   if(f.alias.length) h+=`<div class="note">別名：${esc(f.alias.join('、'))}</div>`;
   if(f.herbs) h+=`<div class="note">構成：${esc(f.herbs)}</div>`;
+  h+=shoHTML(f);
   if(f.shuchi) h+=`<div style="margin:6px 0"><span class="bk R">類</span><b>主治</b> ${esc(f.shuchi)}</div>`;
   h+=figHTML(f);
   h+='<h3>3冊に載っている所見</h3>';
@@ -520,11 +551,11 @@ function showForm(k){
     h+=`<div class="cat"><b style="font-size:13px">${esc(CAT[c])}</b><div class="chips" style="margin-top:4px">${ids.map(fid=>`<span class="chip" data-ev="${fid}">${esc(FD[fid].label)} <span class="kbd">${booksOf(f.ev[fid]).map(b=>BS[b]).join('')}</span></span>`).join('')}</div></div>`; }
   const cs=Object.keys(f.contra); if(cs.length) h+=`<div class="warn">禁忌の記載：${cs.map(fid=>esc(f.contra[fid].map(c=>c[2]).join('、'))).join('、')}</div>`;
   h+=`<div id="evBox"></div>`+casesHTML(f)+linkHTML(f)+'</div>';
-  $('#formOne').innerHTML=h;
+  $('#formOne').innerHTML=h; bindKb($('#formOne')); window.scrollTo(0,0);
   $$('#formOne [data-ev]').forEach(c=>c.onclick=()=>{ $('#evBox').innerHTML=`<h3>${esc(FD[c.dataset.ev].label)} の根拠</h3>`+evHTML(f,c.dataset.ev).replace(/slice/,''); });
 }
 
-$('#ver').textContent=D.ver; $('#nCase').textContent=D.nCase||0; $('#nForm').textContent=FORMS.length; $('#nFind').textContent=D.findings.length;
+$('#ver').textContent=D.ver; $('#nCase').textContent=D.nCase||0; $('#nChart').textContent=D.nChart||0; $('#nForm').textContent=FORMS.length; $('#nFind').textContent=D.findings.length;
 renderFind(); updCnt();
 })();
 </script>

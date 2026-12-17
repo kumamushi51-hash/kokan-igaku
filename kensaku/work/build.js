@@ -9,7 +9,9 @@ const {CATS, FINDINGS, SHOKEN_MAP, fukuryoku}=require('./findings.js');
 
 const {K,R,F}=load();
 const M=X.makeMatcher(FINDINGS);
-const BOOKS={R:{name:'類聚方広義',path:'../ruijuho/'},K:{name:'皇漢医学',path:'../'},F:{name:'腹証奇覧',path:'../fukusho/'},J:{name:'日本東洋医学雑誌（症例報告）',path:''}};
+const BOOKS={R:{name:'類聚方広義',path:'../ruijuho/'},K:{name:'皇漢医学',path:'../'},F:{name:'腹証奇覧',path:'../fukusho/'},J:{name:'日本東洋医学雑誌（症例報告）',path:''},S:{name:'傷寒論・金匱要略（方剤選択フローチャート）',path:'../shokan/'}};
+// 傷寒論・金匱要略 方剤選択フローチャート：shokan/index.html から shokan_extract.py で取り出したもの
+const CHART=(()=>{ const p=path.join(W,'shokan','chart.json'); return fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):null; })();
 // 症例報告（日本東洋医学雑誌）：kensaku/work/cases/*.js
 const CASES=(()=>{ const window={}; for(const f of fs.readdirSync(path.join(W,'cases')).filter(f=>/\.js$/.test(f)).sort()) eval(fs.readFileSync(path.join(W,'cases',f),'utf8')); return window.CASE_DATA||[]; })();
 
@@ -18,7 +20,7 @@ const entries=[...R.map(x=>['R',x]),...K.filter(x=>x.kind==='方剤').map(x=>['K
 const known=new Set();
 for(const [b,x] of entries){ const p=N.parseTitle(x.title); p.main.forEach(m=>known.add(m)); p.alias.forEach(a=>known.add(a)); }
 const FORM=new Map();
-const get=(key)=>{ if(!FORM.has(key)) FORM.set(key,{key,name:key,yomi:'',alias:new Set(),books:{R:[],K:[],F:[],J:[]},fu:[],ev:{},contra:{},herbs:'',cases:[]}); return FORM.get(key); };
+const get=(key)=>{ if(!FORM.has(key)) FORM.set(key,{key,name:key,yomi:'',alias:new Set(),books:{R:[],K:[],F:[],J:[],S:[]},fu:[],ev:{},contra:{},herbs:'',cases:[],sho:null,paths:[]}); return FORM.get(key); };
 
 const addEv=(f,fid,rec)=>{ (f.ev[fid]=f.ev[fid]||[]).push(rec); };
 const unmapped={};
@@ -100,12 +102,42 @@ for(const a of CASES){
   }
 }
 
+// ---- 傷寒論・金匱要略（フローチャート）：主証・主治・原文（主条文）・フローの分岐を根拠にする
+let nChart=0;
+if(CHART){
+  const resolve=(name)=>{ // 括弧内の別名も試し、既にある方剤名に合わせる
+    const p=N.parseTitle(name); const cands=[...p.main,...p.alias];
+    for(const c of cands) if(FORM.has(c)||known.has(c)) return c;
+    return cands[0]||N.canon(name);
+  };
+  const keyOf={};
+  for(const [dk,d] of Object.entries(CHART.db)){
+    const key=resolve(d.name); keyOf[dk]=key; const f=get(key); nChart++;
+    if(!f.books.S.some(x=>x.id===dk)) f.books.S.push({id:dk,title:d.name});
+    if(!f.sho) f.sho={name:d.name,cond:d.cond,shuchi:d.shuchi,genmon:d.genmon,sect:d.sect,kanbetsu:d.kanbetsu,modern:d.modern,kono:d.kono,
+      chapters:[...new Set([].concat(d.book||[]).map(b=>CHART.books[b]?(CHART.books[b].book==='傷寒論'?CHART.books[b].short:CHART.books[b].chapter):b))]};
+    if(!f.herbs && d.herbs) f.herbs=d.herbs;
+    const add=(text,kind,only)=>{ if(!text) return; for(const sp of mapText(text)){ if(only&&!only(sp.fid)) continue; addEv(f,sp.fid,['S',dk,kind,text.length>60?text.slice(Math.max(0,sp.s-16),sp.e+16):text,sp.side||'']); } };
+    add(d.cond,'主証'); add(d.shuchi,'主治');
+    add(d.genmon,'原文');
+  }
+  for(const fl of CHART.flows){
+    const key=keyOf[fl.key]; if(!key) continue; const f=get(key);
+    const bk=CHART.books[fl.book]||{}; const chap=bk.book==='傷寒論'?bk.short:(bk.chapter||fl.book);
+    const step=[fl.rootCond?`${fl.root}（${fl.rootCond}）`:fl.root, fl.sec, fl.label].filter(Boolean);
+    f.paths.push({dk:fl.key,chap,hdr:fl.hdr,steps:step,cond:fl.cond,sect:fl.sect,name:fl.name});
+    const lab=[fl.label,fl.cond].filter(Boolean).join('・');
+    if(lab) for(const sp of mapText(lab)) addEv(f,sp.fid,['S',fl.key,'フロー',`${chap}｜${fl.hdr}｜${lab}`,sp.side||'']);
+    if(fl.rootCond) for(const sp of mapText(fl.rootCond)) addEv(f,sp.fid,['S',fl.key,'フロー（前提）',`${chap}｜${fl.root}（${fl.rootCond}）`,sp.side||'']);
+  }
+}
+
 // 同じ所見に同じ本から重複した根拠は1つの本として数える（表示は全部）
 for(const k of Object.keys(N.EXTRACT)) if(!FORM.has(k)) console.warn('エキス対応表の方剤が索引にない:',k);
 const list=[...FORM.values()].map(f=>({
   ext: (f.key in N.EXTRACT) ? (N.EXTRACT[f.key]||f.key) : '',
   key:f.key, name:f.name, yomi:f.yomi, alias:[...f.alias], herbs:f.herbs||'', shuchi:f.shuchi||'',
-  books:f.books, fu:f.fu, ev:f.ev, contra:f.contra, cases:f.cases
+  books:f.books, fu:f.fu, ev:f.ev, contra:f.contra, cases:f.cases, sho:f.sho, paths:f.paths.slice(0,8)
 })).sort((a,b)=>(a.yomi||a.name).localeCompare(b.yomi||b.name,'ja'));
 
 // 方剤名の照合用（症例文の中の処方名）
@@ -122,9 +154,9 @@ const totalTags=entries.reduce((a,[b,x])=>a+(x.tags||[]).length,0);
 const umCount=um.reduce((a,[,n])=>a+n,0);
 
 // ---- 3. アプリの組み立て
-const DATA={ver:'', books:BOOKS, cats:CATS, findings:FINDINGS, formulas:list.filter(f=>Object.keys(f.ev).length||f.books.R.length||f.books.K.length||f.books.F.length||f.books.J.length), nCase, allFormulas:list.map(f=>f.key), rxNames};
+const DATA={ver:'', books:BOOKS, cats:CATS, findings:FINDINGS, formulas:list.filter(f=>Object.keys(f.ev).length||f.books.R.length||f.books.K.length||f.books.F.length||f.books.J.length||f.books.S.length), nCase, nChart, allFormulas:list.map(f=>f.key), rxNames};
 if(process.argv.includes('--stats')){
-  console.log('症例報告',CASES.length,'本',nCase,'症例');
+  console.log('症例報告',CASES.length,'本',nCase,'症例','／フローチャート',nChart,'方剤');
   console.log('方剤',list.length,'根拠あり',list.filter(f=>Object.keys(f.ev).length).length,'タグ',totalTags,'未対応',umCount,(100*umCount/totalTags).toFixed(1)+'%','種類',um.length);
   process.exit(0);
 }
