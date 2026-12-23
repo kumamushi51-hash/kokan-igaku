@@ -1,4 +1,4 @@
-name: 絵本の読み上げ音声（artifact のみ・commit しない）
+name: 絵本の読み上げ音声（main には commit しない・一時ブランチ経由）
 on:
   workflow_dispatch:
     inputs:
@@ -10,7 +10,7 @@ on:
       rate:
         default: "-12%"
 permissions:
-  contents: read
+  contents: write
 jobs:
   tts:
     runs-on: ubuntu-latest
@@ -27,8 +27,11 @@ jobs:
           VOICE: ${{ inputs.voice }}
           RATE: ${{ inputs.rate }}
         run: python ehon/tts/tts_ehon.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ehon-audio
-          path: ehon/tts/out/*.mp3
-          retention-days: 1
+      - name: 一時ブランチに置く（受け取り後に削除する）
+        run: |
+          cd ehon/tts/out
+          git init -q -b ehon-audio-tmp
+          git config user.name "ehon-tts-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add *.mp3 && git commit -qm "一時: 絵本の読み上げ音声"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ehon-audio-tmp
