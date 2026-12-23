@@ -232,7 +232,7 @@ window.RUIJU_DATA.push(
   ]
 },
 {
-  id: "bunkosan", no: 68, title: "文蛤散", yomi: "ぶんこうさん", group: "麻黃湯類",
+  id: "bunkosan", no: 68, title: "文蛤散", yomi: "ぶんごうさん", group: "麻黃湯類",
   koma: [77, 77], komaNote: "77R–77L",
   shuchi: { kaki: "渴して水を飲まんと欲して止まざる者を治す。", yaku: "のどが渇いて水を飲みたがり、それが止まらない者を治す。" },
   houzai: {

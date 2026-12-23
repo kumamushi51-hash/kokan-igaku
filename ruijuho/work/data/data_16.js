@@ -195,7 +195,7 @@ window.RUIJU_DATA.push(
   ]
 },
 {
-  id: "karogaihakuhakushuto", no: 146, title: "括蔞薤白白酒湯", yomi: "かろがいはくはくしゅとう", group: "括蔞薤白湯類",
+  id: "karogaihakuhakushuto", no: 146, title: "括蔞薤白白酒湯", yomi: "かろうがいはくはくしゅとう", group: "括蔞薤白湯類",
   koma: [150], komaNote: "150R–150L",
   shuchi: { kaki: "胸痹、胸背痛み、喘息咳唾する者を治す。", yaku: "胸痹で、胸や背中が痛み、ぜいぜいして咳きこみ、つばや痰を吐く者を治す。" },
   houzai: {
@@ -234,7 +234,7 @@ window.RUIJU_DATA.push(
   ]
 },
 {
-  id: "karogaihakuhangeto", no: 147, title: "括蔞薤白半夏湯", yomi: "かろがいはくはんげとう", group: "括蔞薤白湯類",
+  id: "karogaihakuhangeto", no: 147, title: "括蔞薤白半夏湯", yomi: "かろうがいはくはんげとう", group: "括蔞薤白湯類",
   koma: [150, 151], komaNote: "150L–151R",
   shuchi: { kaki: "括蔞薤白白酒湯の證にして嘔する者を治す。", yaku: "括蔞薤白白酒湯の証で、吐き気がある者を治す。" },
   houzai: {

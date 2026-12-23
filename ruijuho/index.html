@@ -2476,7 +2476,7 @@ window.RUIJU_DATA.push(
   ]
 },
 {
-  id: "karokubakugan", no: 54, title: "括蔞瞿麥丸", yomi: "かろくばくがん", group: "八味丸類",
+  id: "karokubakugan", no: 54, title: "括蔞瞿麥丸", yomi: "かろうくばくがん", group: "八味丸類",
   koma: [67, 67], komaNote: "67R–67L",
   shuchi: { kaki: "心下悸し、小便不利し、惡寒して渴する者を治す。", yaku: "みぞおちが動悸し、尿の出が悪く、寒けがしてのどが渇く者を治す。" },
   houzai: {
@@ -3010,7 +3010,7 @@ window.RUIJU_DATA.push(
   ]
 },
 {
-  id: "bunkosan", no: 68, title: "文蛤散", yomi: "ぶんこうさん", group: "麻黃湯類",
+  id: "bunkosan", no: 68, title: "文蛤散", yomi: "ぶんごうさん", group: "麻黃湯類",
   koma: [77, 77], komaNote: "77R–77L",
   shuchi: { kaki: "渴して水を飲まんと欲して止まざる者を治す。", yaku: "のどが渇いて水を飲みたがり、それが止まらない者を治す。" },
   houzai: {
@@ -6706,7 +6706,7 @@ window.RUIJU_DATA.push(
   ]
 },
 {
-  id: "karogaihakuhakushuto", no: 146, title: "括蔞薤白白酒湯", yomi: "かろがいはくはくしゅとう", group: "括蔞薤白湯類",
+  id: "karogaihakuhakushuto", no: 146, title: "括蔞薤白白酒湯", yomi: "かろうがいはくはくしゅとう", group: "括蔞薤白湯類",
   koma: [150], komaNote: "150R–150L",
   shuchi: { kaki: "胸痹、胸背痛み、喘息咳唾する者を治す。", yaku: "胸痹で、胸や背中が痛み、ぜいぜいして咳きこみ、つばや痰を吐く者を治す。" },
   houzai: {
@@ -6745,7 +6745,7 @@ window.RUIJU_DATA.push(
   ]
 },
 {
-  id: "karogaihakuhangeto", no: 147, title: "括蔞薤白半夏湯", yomi: "かろがいはくはんげとう", group: "括蔞薤白湯類",
+  id: "karogaihakuhangeto", no: 147, title: "括蔞薤白半夏湯", yomi: "かろうがいはくはんげとう", group: "括蔞薤白湯類",
   koma: [150, 151], komaNote: "150L–151R",
   shuchi: { kaki: "括蔞薤白白酒湯の證にして嘔する者を治す。", yaku: "括蔞薤白白酒湯の証で、吐き気がある者を治す。" },
   houzai: {
@@ -8511,7 +8511,7 @@ window.RUIJU_DATA.push(
   check: ["178L の条文の括弧（「應以汗解之」「寒」など）と煎法の括弧の範囲は要確認。", "主治の東洞按（179R「爲則按、有結毒而濁唾吐膿者主之」）は全条文の後にある。下の東洞按として最後の条に付けた。"]
 },
 {
-  id: "sohato", no: 196, title: "走馬湯", yomi: "そうばとう", group: "巴豆剤類",
+  id: "sohato", no: 196, title: "走馬湯", yomi: "そうまとう", group: "巴豆剤類",
   koma: [179, 179], komaNote: "179R–179L",
   shuchi: { kaki: "胸腹に毒有り、或いは心痛し、或いは腹痛する者を治す。", yaku: "胸や腹に毒があって、あるいは胸が痛み、あるいは腹が痛む者を治す。" },
   houzai: {
@@ -9186,7 +9186,7 @@ window.RUIJU_DATA.push(
   check: []
 },
 {
-  id: "maorenshosekishozuto", no: 223, title: "麻黃連軺赤小豆湯", yomi: "まおうれんしょうせきしょうずとう", group: "拾遺方",
+  id: "maorenshosekishozuto", no: 223, title: "麻黃連軺赤小豆湯", yomi: "まおうれんしょうしゃくしょうずとう", group: "拾遺方",
   koma: [189, 190], komaNote: "189L–190R",
   shuchi: { kaki: "（拾遺方。東洞の主治なし）", yaku: "主治の記載はない（榕堂が拾い補った「拾遺方」）。" },
   houzai: {
@@ -9632,13 +9632,13 @@ render(location.hash.slice(1)||(D[0]&&D[0].id));
 </script>
 
 <script>
-const APP_VER="202612230506";
+const APP_VER="202612230514";
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}))}
 // ホーム画面アプリは閉じても裏で残り再読込されないため、表示に戻るたびに新しい版を確認する
 function kkCheck(){if(!navigator.onLine)return;fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/<!-- version ([0-9]+) -->/);if(m&&m[1]!==APP_VER){if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(g=>g&&g.update());location.reload();}}).catch(()=>{})}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")kkCheck()});
 window.addEventListener("load",()=>setTimeout(kkCheck,1500));
 </script>
-<!-- version 202612230506 -->
+<!-- version 202612230514 -->
 </body>
 </html>

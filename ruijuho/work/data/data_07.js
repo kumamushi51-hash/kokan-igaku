@@ -86,7 +86,7 @@ window.RUIJU_DATA.push(
   ]
 },
 {
-  id: "karokubakugan", no: 54, title: "括蔞瞿麥丸", yomi: "かろくばくがん", group: "八味丸類",
+  id: "karokubakugan", no: 54, title: "括蔞瞿麥丸", yomi: "かろうくばくがん", group: "八味丸類",
   koma: [67, 67], komaNote: "67R–67L",
   shuchi: { kaki: "心下悸し、小便不利し、惡寒して渴する者を治す。", yaku: "みぞおちが動悸し、尿の出が悪く、寒けがしてのどが渇く者を治す。" },
   houzai: {

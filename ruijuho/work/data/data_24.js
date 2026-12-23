@@ -154,7 +154,7 @@ window.RUIJU_DATA.push(
   check: []
 },
 {
-  id: "maorenshosekishozuto", no: 223, title: "麻黃連軺赤小豆湯", yomi: "まおうれんしょうせきしょうずとう", group: "拾遺方",
+  id: "maorenshosekishozuto", no: 223, title: "麻黃連軺赤小豆湯", yomi: "まおうれんしょうしゃくしょうずとう", group: "拾遺方",
   koma: [189, 190], komaNote: "189L–190R",
   shuchi: { kaki: "（拾遺方。東洞の主治なし）", yaku: "主治の記載はない（榕堂が拾い補った「拾遺方」）。" },
   houzai: {
