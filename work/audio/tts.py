@@ -200,7 +200,8 @@ async def main():
     only = set(sys.argv[1:])
     for src in sorted(SCRIPTS.glob("*.txt")):
         name = src.stem + ".mp3"
-        h = hashlib.sha256((VERSION + str(VOICE_N) + str(VOICE_K) + ytxt + src.read_text(encoding="utf-8")).encode()).hexdigest()[:16]
+        # 読み辞書を適用したあとの本文で判定（辞書の変更で実際に読みが変わった台本だけ作り直す）
+        h = hashlib.sha256((VERSION + str(VOICE_N) + str(VOICE_K) + apply_yomi(src.read_text(encoding="utf-8"), pairs)).encode()).hexdigest()[:16]
         if (only and src.stem not in only) or (not only and manifest.get(name, {}).get("hash") == h and (OUT / name).exists()):
             continue
         print("building", name, flush=True)
