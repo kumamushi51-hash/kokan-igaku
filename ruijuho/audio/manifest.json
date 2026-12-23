@@ -1,78 +1,78 @@
 {
  "001_keishito.mp3": {
   "title": "1 桂枝湯",
-  "hash": "6f87e3d3a7a3bc2b",
-  "dur": 1854.2
+  "hash": "339b947a8b7b1edf",
+  "dur": 1853.1
  },
  "002_keishikakeito.mp3": {
   "title": "2 桂枝加桂湯",
-  "hash": "b6774d26bf0c1692",
+  "hash": "92017272cdccf049",
   "dur": 192.2
  },
  "003_keishikashakuyakuto.mp3": {
   "title": "3 桂枝加芍藥湯",
-  "hash": "eef0be51bc0c5818",
-  "dur": 190.4
+  "hash": "6170698a30a445b7",
+  "dur": 190.1
  },
  "004_keishikyoshakuyakuto.mp3": {
   "title": "4 桂枝去芍藥湯",
-  "hash": "6f4cbb6a7fd907ec",
-  "dur": 160.2
+  "hash": "7a755c9e9719c54c",
+  "dur": 160.0
  },
  "005_keishikakakkonto.mp3": {
   "title": "5 桂枝加葛根湯",
-  "hash": "8274722434516413",
-  "dur": 192.8
+  "hash": "9d4769c8d679634c",
+  "dur": 192.7
  },
  "006_karokeishito.mp3": {
   "title": "6 括蔞桂枝湯",
-  "hash": "3818f5b0224f6135",
-  "dur": 186.1
+  "hash": "572205670d105baf",
+  "dur": 186.7
  },
  "007_keishikaogito.mp3": {
   "title": "7 桂枝加黄耆湯",
-  "hash": "b5065f746745b7cd",
-  "dur": 338.1
+  "hash": "a683960c1428dd3f",
+  "dur": 340.0
  },
  "008_keishikashakuyakudaioto.mp3": {
   "title": "8 桂枝加芍藥大黄湯",
-  "hash": "f3b4dccef35b4b83",
-  "dur": 179.5
+  "hash": "7ff8d623be02e898",
+  "dur": 179.2
  },
  "009_keishikashakuyakushokyoninjinto.mp3": {
   "title": "9 桂枝加芍藥生薑人參湯",
-  "hash": "439aa244a0711ba3",
+  "hash": "14a22250e7d01103",
   "dur": 154.4
  },
  "010_keishikakobokukyoshito.mp3": {
   "title": "10 桂枝加厚朴杏子湯",
-  "hash": "1270f0ff5a96532b",
-  "dur": 146.2
+  "hash": "61a78720baa7b4de",
+  "dur": 145.4
  },
  "011_uzukeishito.mp3": {
   "title": "11 烏頭桂枝湯",
-  "hash": "99eac133791e91f0",
-  "dur": 276.7
+  "hash": "15b3aeb80b69cf2a",
+  "dur": 276.6
  },
  "012_keishikabushito.mp3": {
   "title": "12 桂枝加附子湯",
-  "hash": "cd556f2a163b5236",
-  "dur": 193.2
+  "hash": "d0e564756ca843ca",
+  "dur": 192.6
  },
  "013_keishikyoshakuyakukabushito.mp3": {
   "title": "13 桂枝去芍藥加附子湯",
-  "hash": "c30db6906ec49fc1",
-  "dur": 102.9
+  "hash": "b99d0172af2b20a7",
+  "dur": 102.8
  },
  "014_keishibushito.mp3": {
   "title": "14 桂枝附子湯",
-  "hash": "60ff016cb4f73f08",
-  "dur": 145.4
+  "hash": "2d9cc13b557937ba",
+  "dur": 145.9
  },
  "015_keishibushikyokeishikajutsuto.mp3": {
   "title": "15 桂枝附子去桂枝加朮湯",
-  "hash": "4ac661a1ee2cc643",
-  "dur": 235.7
+  "hash": "57dde9da80a3b70f",
+  "dur": 235.5
  },
  "016_kanzobushito.mp3": {
   "title": "16 甘草附子湯",
