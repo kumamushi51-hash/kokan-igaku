@@ -1,0 +1,34 @@
+name: 絵本の読み上げ音声（artifact のみ・commit しない）
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: "base64 の JSON [{id,text}]"
+        required: true
+      voice:
+        default: "ja-JP-NanamiNeural"
+      rate:
+        default: "-12%"
+permissions:
+  contents: read
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -U edge-tts
+      - name: 読み上げ
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+          VOICE: ${{ inputs.voice }}
+          RATE: ${{ inputs.rate }}
+        run: python ehon/tts/tts_ehon.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ehon-audio
+          path: ehon/tts/out/*.mp3
+          retention-days: 1
