@@ -5,6 +5,7 @@ on:
     paths:
       - "ruijuho/work/audio/**"
       - "shared/audio/yomi_kampo.tsv"
+      - "shared/audio/kyuji.tsv"
   workflow_dispatch:
 
 permissions:

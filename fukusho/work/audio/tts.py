@@ -31,22 +31,40 @@ PAUSE = {"line": 0.35, "blank": 0.8, "head_before": 1.3, "head_after": 0.6, "hr"
 VERSION = "1"
 
 
+SHARED = ROOT / "shared/audio/yomi_kampo.tsv"  # 3冊共通・出典つき（最優先）
+KYUJI = ROOT / "shared/audio/kyuji.tsv"  # 旧字体→新字体（読み辞書の前に適用）
+
+
+def load_kyuji():
+    m = {}
+    if KYUJI.exists():
+        for ln in KYUJI.read_text(encoding="utf-8").splitlines():
+            if ln and not ln.startswith("#") and "\t" in ln:
+                a, b = ln.split("\t")[:2]
+                m[ord(a)] = b
+    return m
+
+
+KYUJI_MAP = load_kyuji()
+
+
 def load_yomi():
     d = {}
-    for f in (YOMI_BASE, YOMI_RJ, YOMI_AUTO, YOMI):  # 後から読む辞書を優先（腹証奇覧の yomi.tsv が最優先）
+    for f in (YOMI_BASE, YOMI_RJ, YOMI_AUTO, YOMI, SHARED):  # 後から読む辞書を優先（共通辞書 yomi_kampo.tsv が最優先）
         if not f.exists():
             continue
         for ln in f.read_text(encoding="utf-8").splitlines():
             if not ln.strip() or ln.startswith("#") or "\t" not in ln:
                 continue
-            a, b = ln.split("\t", 1)
-            d[a.strip()] = b.strip()
+            a, b = ln.split("\t")[:2]
+            d[a.strip().translate(KYUJI_MAP)] = b.strip()
     pairs = list(d.items())
     pairs.sort(key=lambda p: -len(p[0]))
     return pairs
 
 
 def apply_yomi(text, pairs):
+    text = text.translate(KYUJI_MAP)
     # 一度置き換えた部分を再置換しないよう、プレースホルダ経由で置換
     marks = []
     for i, (a, b) in enumerate(pairs):
@@ -184,7 +202,7 @@ as.forEach((a,i)=>{{a.onplay=()=>{{a.playbackRate=r;as.forEach(o=>o!==a&&o.pause
 
 async def main():
     pairs = load_yomi()
-    ytxt = "".join(f.read_text(encoding="utf-8") for f in (YOMI_BASE, YOMI_RJ, YOMI_AUTO, YOMI) if f.exists())
+    ytxt = "".join(f.read_text(encoding="utf-8") for f in (YOMI_BASE, YOMI_RJ, YOMI_AUTO, YOMI, SHARED, KYUJI) if f.exists())
     mpath = OUT / "manifest.json"
     manifest = json.loads(mpath.read_text()) if mpath.exists() else {}
     only = set(sys.argv[1:])
