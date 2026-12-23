@@ -1464,7 +1464,7 @@ window.RUIJU_DATA.push(
   check: []
 },
 {
-  id: "keishinieppiichito", no: 24, title: "桂枝二越婢一湯", yomi: "けいしにえっぴいちとう", group: "桂枝湯類",
+  id: "keishinieppiichito", no: 24, title: "桂枝二越婢一湯", yomi: "けいしにえっぴいっとう", group: "桂枝湯類",
   koma: [44, 45], komaNote: "44L–45R",
   shuchi: { kaki: "桂枝湯の證多く、越婢湯の證少なき者を治す。", yaku: "桂枝湯の証が多く、越婢湯の証が少ない者を治す。" },
   houzai: {
@@ -2980,7 +2980,7 @@ window.RUIJU_DATA.push(
   ]
 },
 {
-  id: "bunkoto", no: 67, title: "文蛤湯", yomi: "ぶんこうとう", group: "麻黃湯類",
+  id: "bunkoto", no: 67, title: "文蛤湯", yomi: "ぶんごうとう", group: "麻黃湯類",
   koma: [76, 77], komaNote: "76L–77R（頭注は77Lまで）",
   shuchi: { kaki: "煩躁して渴し、惡寒し、喘咳し、急迫する者を治す。", yaku: "悶え苦しんでのどが渇き、寒けがし、喘鳴と咳があって、差し迫った（急迫）様子の者を治す。" },
   houzai: {
@@ -6063,7 +6063,7 @@ window.RUIJU_DATA.push(
   ]
 },
 {
-  id: "shishishito", no: 131, title: "梔子豉湯", yomi: "ししししとう", group: "梔子豉湯類",
+  id: "shishishito", no: 131, title: "梔子豉湯", yomi: "しししとう", group: "梔子豉湯類",
   koma: [140, 141], komaNote: "140R–141L",
   shuchi: { kaki: "心中懊憹する者を治す。", yaku: "胸の中がもやもやとして、言いようもなく苦しい（懊憹）者を治す。" },
   houzai: {
@@ -8319,7 +8319,7 @@ window.RUIJU_DATA.push(
   check: ["174L の三条の出典区分（少陰病二条・厥陰病一条）は通行本による推定。"]
 },
 {
-  id: "missendo", no: 189, title: "蜜煎導", yomi: "みつせんどう", group: "導法類",
+  id: "missendo", no: 189, title: "蜜煎導", yomi: "みっせんどう", group: "導法類",
   koma: [175, 175], komaNote: "175R–175L",
   shuchi: { kaki: "肛中乾燥し、大便通ぜざる者を治す。", yaku: "肛門の中が乾いて、大便が出ない者を治す。" },
   houzai: {
@@ -9632,13 +9632,13 @@ render(location.hash.slice(1)||(D[0]&&D[0].id));
 </script>
 
 <script>
-const APP_VER="202612170036";
+const APP_VER="202612230506";
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}))}
 // ホーム画面アプリは閉じても裏で残り再読込されないため、表示に戻るたびに新しい版を確認する
 function kkCheck(){if(!navigator.onLine)return;fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/<!-- version ([0-9]+) -->/);if(m&&m[1]!==APP_VER){if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(g=>g&&g.update());location.reload();}}).catch(()=>{})}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")kkCheck()});
 window.addEventListener("load",()=>setTimeout(kkCheck,1500));
 </script>
-<!-- version 202612170036 -->
+<!-- version 202612230506 -->
 </body>
 </html>

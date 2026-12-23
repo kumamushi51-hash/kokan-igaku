@@ -202,7 +202,7 @@ window.RUIJU_DATA.push(
   ]
 },
 {
-  id: "bunkoto", no: 67, title: "文蛤湯", yomi: "ぶんこうとう", group: "麻黃湯類",
+  id: "bunkoto", no: 67, title: "文蛤湯", yomi: "ぶんごうとう", group: "麻黃湯類",
   koma: [76, 77], komaNote: "76L–77R（頭注は77Lまで）",
   shuchi: { kaki: "煩躁して渴し、惡寒し、喘咳し、急迫する者を治す。", yaku: "悶え苦しんでのどが渇き、寒けがし、喘鳴と咳があって、差し迫った（急迫）様子の者を治す。" },
   houzai: {

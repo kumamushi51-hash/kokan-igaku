@@ -23,11 +23,25 @@ SCRIPTS = ROOT / "ruijuho/work/audio/scripts"
 YOMI_BASE = ROOT / "work/audio/yomi.tsv"
 YOMI = ROOT / "ruijuho/work/audio/yomi.tsv"
 YOMI_SHARED = ROOT / "shared/audio/yomi_kampo.tsv"  # 3冊共通・出典つき（最優先）
+KYUJI = ROOT / "shared/audio/kyuji.tsv"  # 旧字体→新字体（読み辞書の前に適用）
 OUT = ROOT / "ruijuho/audio"
 VOICE_N = ("ja-JP-NanamiNeural", "-3%")   # 解説・現代語訳
 VOICE_K = ("ja-JP-KeitaNeural", "-12%")   # 書き下し文
 PAUSE = {"line": 0.35, "blank": 0.8, "head_before": 1.3, "head_after": 0.6, "hr": 2.0, "voice": 0.7}
 VERSION = "1"
+
+
+def load_kyuji():
+    m = {}
+    if KYUJI.exists():
+        for ln in KYUJI.read_text(encoding="utf-8").splitlines():
+            if ln and not ln.startswith("#") and "\t" in ln:
+                a, b = ln.split("\t")[:2]
+                m[ord(a)] = b
+    return m
+
+
+KYUJI_MAP = load_kyuji()
 
 
 def load_yomi():
@@ -39,13 +53,14 @@ def load_yomi():
             if not ln.strip() or ln.startswith("#") or "\t" not in ln:
                 continue
             a, b = ln.split("\t")[:2]
-            d[a.strip()] = b.strip()
+            d[a.strip().translate(KYUJI_MAP)] = b.strip()
     pairs = list(d.items())
     pairs.sort(key=lambda p: -len(p[0]))
     return pairs
 
 
 def apply_yomi(text, pairs):
+    text = text.translate(KYUJI_MAP)
     # 一度置き換えた部分を再置換しないよう、プレースホルダ経由で置換
     marks = []
     for i, (a, b) in enumerate(pairs):

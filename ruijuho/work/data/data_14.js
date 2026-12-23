@@ -333,7 +333,7 @@ window.RUIJU_DATA.push(
   ]
 },
 {
-  id: "shishishito", no: 131, title: "梔子豉湯", yomi: "ししししとう", group: "梔子豉湯類",
+  id: "shishishito", no: 131, title: "梔子豉湯", yomi: "しししとう", group: "梔子豉湯類",
   koma: [140, 141], komaNote: "140R–141L",
   shuchi: { kaki: "心中懊憹する者を治す。", yaku: "胸の中がもやもやとして、言いようもなく苦しい（懊憹）者を治す。" },
   houzai: {

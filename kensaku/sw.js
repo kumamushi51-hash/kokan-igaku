@@ -1,5 +1,5 @@
 // 漢方 統合検索：オフライン用 Service Worker
-const CACHE = "kensaku-202612170703";
+const CACHE = "kensaku-202612230506";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", e => {

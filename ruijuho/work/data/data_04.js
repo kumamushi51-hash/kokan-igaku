@@ -57,7 +57,7 @@ window.RUIJU_DATA.push(
   check: []
 },
 {
-  id: "keishinieppiichito", no: 24, title: "桂枝二越婢一湯", yomi: "けいしにえっぴいちとう", group: "桂枝湯類",
+  id: "keishinieppiichito", no: 24, title: "桂枝二越婢一湯", yomi: "けいしにえっぴいっとう", group: "桂枝湯類",
   koma: [44, 45], komaNote: "44L–45R",
   shuchi: { kaki: "桂枝湯の證多く、越婢湯の證少なき者を治す。", yaku: "桂枝湯の証が多く、越婢湯の証が少ない者を治す。" },
   houzai: {

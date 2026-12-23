@@ -207,7 +207,7 @@ window.RUIJU_DATA.push(
   check: ["174L の三条の出典区分（少陰病二条・厥陰病一条）は通行本による推定。"]
 },
 {
-  id: "missendo", no: 189, title: "蜜煎導", yomi: "みつせんどう", group: "導法類",
+  id: "missendo", no: 189, title: "蜜煎導", yomi: "みっせんどう", group: "導法類",
   koma: [175, 175], komaNote: "175R–175L",
   shuchi: { kaki: "肛中乾燥し、大便通ぜざる者を治す。", yaku: "肛門の中が乾いて、大便が出ない者を治す。" },
   houzai: {
