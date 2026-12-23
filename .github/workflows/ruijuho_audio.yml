@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "ruijuho/work/audio/**"
+      - "shared/audio/yomi_kampo.tsv"
   workflow_dispatch:
 
 permissions:

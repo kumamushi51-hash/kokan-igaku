@@ -1,0 +1,459 @@
+# 3冊共通の漢方用語 読み辞書（和漢診療科で普段使う読みを基準）
+# 列：表記<TAB>読み（ひらがな）<TAB>出典（URL・資料名）<TAB>状態（確認済／要確認／先生確認）
+# 読み上げでは各本の yomi.tsv より優先する。状態に関係なく読みは使われる
+葛根湯	かっこんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+葛根湯加川芎辛夷	かっこんとうかせんきゅうしんい	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+乙字湯	おつじとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+安中散	あんちゅうさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+十味敗毒湯	じゅうみはいどくとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+八味地黄丸	はちみじおうがん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+大柴胡湯	だいさいことう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+小柴胡湯	しょうさいことう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+柴胡桂枝湯	さいこけいしとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+柴胡桂枝乾姜湯	さいこけいしかんきょうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+柴胡加竜骨牡蛎湯	さいこかりゅうこつぼれいとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+半夏瀉心湯	はんげしゃしんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+黄連解毒湯	おうれんげどくとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+半夏厚朴湯	はんげこうぼくとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+五苓散	ごれいさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+桂枝加朮附湯	けいしかじゅつぶとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+小青竜湯	しょうせいりゅうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+防已黄耆湯	ぼういおうぎとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+小半夏加茯苓湯	しょうはんげかぶくりょうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+消風散	しょうふうさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+当帰芍薬散	とうきしゃくやくさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+加味逍遙散	かみしょうようさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+桂枝茯苓丸	けいしぶくりょうがん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+桂枝加竜骨牡蛎湯	けいしかりゅうこつぼれいとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+麻黄湯	まおうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+越婢加朮湯	えっぴかじゅつとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+麦門冬湯	ばくもんどうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+真武湯	しんぶとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+呉茱萸湯	ごしゅゆとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+人参湯	にんじんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+大黄牡丹皮湯	だいおうぼたんぴとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+白虎加人参湯	びゃっこかにんじんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+四逆散	しぎゃくさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+木防已湯	もくぼういとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+半夏白朮天麻湯	はんげびゃくじゅつてんまとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+当帰四逆加呉茱萸生姜湯	とうきしぎゃくかごしゅゆしょうきょうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+苓桂朮甘湯	りょうけいじゅつかんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+猪苓湯	ちょれいとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+補中益気湯	ほちゅうえっきとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+六君子湯	りっくんしとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+桂枝湯	けいしとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+七物降下湯	しちもつこうかとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+釣藤散	ちょうとうさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+十全大補湯	じゅうぜんたいほとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+荊芥連翹湯	けいがいれんぎょうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+潤腸湯	じゅんちょうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+薏苡仁湯	よくいにんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+疎経活血湯	そけいかっけつとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+抑肝散	よくかんさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+麻杏甘石湯	まきょうかんせきとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+五淋散	ごりんさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+温清飲	うんせいいん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+清上防風湯	せいじょうぼうふうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+治頭瘡一方	ぢづそういっぽう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+桂枝加芍薬湯	けいしかしゃくやくとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+桃核承気湯	とうかくじょうきとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+防風通聖散	ぼうふうつうしょうさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+五積散	ごしゃくさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+炙甘草湯	しゃかんぞうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+帰脾湯	きひとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+参蘇飲	じんそいん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+女神散	にょしんさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+芍薬甘草湯	しゃくやくかんぞうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+茯苓飲	ぶくりょういん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+香蘇散	こうそさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+四物湯	しもつとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+甘麦大棗湯	かんばくたいそうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+柴陥湯	さいかんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+調胃承気湯	ちょういじょうきとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+四君子湯	しくんしとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+竜胆瀉肝湯	りゅうたんしゃかんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+芎帰膠艾湯	きゅうききょうがいとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+麻杏薏甘湯	まきょうよくかんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+平胃散	へいいさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+柴胡清肝湯	さいこせいかんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+二陳湯	にちんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+桂枝人参湯	けいしにんじんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+抑肝散加陳皮半夏	よくかんさんかちんぴはんげ	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+大黄甘草湯	だいおうかんぞうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+神秘湯	しんぴとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+当帰飲子	とうきいんし	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+六味丸	ろくみがん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+二朮湯	にじゅつとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+治打撲一方	ぢだぼくいっぽう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+清肺湯	せいはいとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+竹茹温胆湯	ちくじょうんたんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+滋陰至宝湯	じいんしほうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+滋陰降火湯	じいんこうかとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+五虎湯	ごことう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+柴朴湯	さいぼくとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+大防風湯	だいぼうふうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+黄耆建中湯	おうぎけんちゅうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+小建中湯	しょうけんちゅうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+大建中湯	だいけんちゅうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+升麻葛根湯	しょうまかっこんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+当帰湯	とうきとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+酸棗仁湯	さんそうにんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+辛夷清肺湯	しんいせいはいとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+通導散	つうどうさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+温経湯	うんけいとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+牛車腎気丸	ごしゃじんきがん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+人参養栄湯	にんじんようえいとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+小柴胡湯加桔梗石膏	しょうさいことうかききょうせっこう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+立効散	りっこうさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+清心蓮子飲	せいしんれんしいん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+猪苓湯合四物湯	ちょれいとうごうしもつとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+三黄瀉心湯	さんおうしゃしんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+柴苓湯	さいれいとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+胃苓湯	いれいとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+茯苓飲合半夏厚朴湯	ぶくりょういんごうはんげこうぼくとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+茵蔯五苓散	いんちんごれいさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+苓姜朮甘湯	りょうきょうじゅつかんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+苓甘姜味辛夏仁湯	りょうかんきょうみしんげにんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+黄連湯	おうれんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+三物黄芩湯	さんもつおうごんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+排膿散及湯	はいのうさんきゅうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+当帰建中湯	とうきけんちゅうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+川芎茶調散	せんきゅうちゃちょうさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+桂枝茯苓丸加薏苡仁	けいしぶくりょうがんかよくいにん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+麻子仁丸	ましにんがん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+麻黄附子細辛湯	まおうぶしさいしんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+啓脾湯	けいひとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+大承気湯	だいじょうきとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+桂枝加芍薬大黄湯	けいしかしゃくやくだいおうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+茵蔯蒿湯	いんちんこうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+清暑益気湯	せいしょえっきとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+加味帰脾湯	かみきひとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+桔梗湯	ききょうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+桂枝加桂湯	けいしかけいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝加芍藥湯	けいしかしゃくやくとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+桂枝去芍藥湯	けいしきょしゃくやくとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝去芍薬湯	けいしきょしゃくやくとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝加葛根湯	けいしかかっこんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+括蔞桂枝湯	かろうけいしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝加黄耆湯	けいしかおうぎとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝加芍藥大黄湯	けいしかしゃくやくだいおうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+桂枝加芍藥生薑人參湯	けいしかしゃくやくしょうきょうにんじんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝加芍薬生姜人参湯	けいしかしゃくやくしょうきょうにんじんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝加厚朴杏子湯	けいしかこうぼくきょうしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+烏頭桂枝湯	うずけいしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝加附子湯	けいしかぶしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝去芍藥加附子湯	けいしきょしゃくやくかぶしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝去芍薬加附子湯	けいしきょしゃくやくかぶしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝附子湯	けいしぶしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝附子去桂枝加朮湯	けいしぶしきょけいしかじゅつとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+甘草附子湯	かんぞうぶしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝去桂加茯苓朮湯	けいしきょけいかぶくりょうじゅつとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝去芍薬加麻黄附子細辛湯	けいしきょしゃくやくかまおうぶしさいしんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝去芍藥加麻黄附子細辛湯	けいしきょしゃくやくかまおうぶしさいしんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝去芍藥加皂莢湯	けいしきょしゃくやくかそうきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝去芍薬加皂莢湯	けいしきょしゃくやくかそうきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝加龍骨牡蛎湯	けいしかりゅうこつぼれいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝加龍骨牡蠣湯	けいしかりゅうこつぼれいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝去芍藥加蜀漆龍骨牡蠣湯	けいしきょしゃくやくかしょくしつりゅうこつぼれいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝去芍薬加蜀漆龍骨牡蛎湯	けいしきょしゃくやくかしょくしつりゅうこつぼれいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝甘草龍骨牡蠣湯	けいしかんぞうりゅうこつぼれいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝甘草龍骨牡蛎湯	けいしかんぞうりゅうこつぼれいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝二麻黄一湯	けいしにまおういちとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝二越婢一湯	けいしにえっぴいちとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝麻黄各半湯	けいしまおうかくはんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+黄耆桂枝五物湯	おうぎけいしごもつとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+黄耆芍藥桂枝苦酒湯	おうぎしゃくやくけいしくしゅとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+黄耆芍薬桂枝苦酒湯	おうぎしゃくやくけいしくしゅとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝甘草湯	けいしかんぞうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+半夏散及湯	はんげさんきゅうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝人參湯	けいしにんじんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+人參湯	にんじんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+茯苓杏仁甘草湯	ぶくりょうきょうにんかんぞうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+茯苓戎鹽湯	ぶくりょうじゅうえんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+葵子茯苓散	きしぶくりょうさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+苓薑朮甘湯	りょうきょうじゅつかんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+苓桂甘棗湯	りょうけいかんそうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+苓桂五味甘草湯	りょうけいごみかんぞうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+苓甘五味姜辛湯	りょうかんごみきょうしんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+苓甘五味薑辛湯	りょうかんごみきょうしんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+苓甘薑味辛夏湯	りょうかんきょうみしんげとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+苓甘姜味辛夏湯	りょうかんきょうみしんげとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+苓甘薑味辛夏仁湯	りょうかんきょうみしんげにんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+苓甘姜味辛夏仁黄湯	りょうかんきょうみしんげにんおうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+苓甘薑味辛夏仁黃湯	りょうかんきょうみしんげにんおうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+沢瀉湯	たくしゃとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+澤瀉湯	たくしゃとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+茯苓沢瀉湯	ぶくりょうたくしゃとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+茯苓澤瀉湯	ぶくりょうたくしゃとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+茯苓甘草湯	ぶくりょうかんぞうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+猪苓散	ちょれいさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+牡蛎沢瀉散	ぼれいたくしゃさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+牡蠣澤瀉散	ぼれいたくしゃさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+八味丸	はちみがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+括蔞瞿麥丸	かろくばくがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+麻黃湯	まおうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+麻黄加朮湯	まおうかじゅつとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+麻黃加朮湯	まおうかじゅつとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+甘草麻黄湯	かんぞうまおうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+甘草麻黃湯	かんぞうまおうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+麻黃附子甘草湯	まおうぶしかんぞうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+麻黄附子甘草湯	まおうぶしかんぞうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+麻黃附子細辛湯	まおうぶしさいしんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+麻黃杏仁甘草石膏湯	まおうきょうにんかんぞうせっこうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+麻黄杏仁甘草石膏湯	まおうきょうにんかんぞうせっこうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+麻黄杏仁薏苡甘草湯	まおうきょうにんよくいかんぞうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+麻黃杏仁薏苡甘草湯	まおうきょうにんよくいかんぞうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+牡蠣湯	ぼれいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+牡蛎湯	ぼれいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+麻黃醇酒湯	まおうじゅんしゅとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+麻黄醇酒湯	まおうじゅんしゅとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+半夏麻黄丸	はんげまおうがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+半夏麻黃丸	はんげまおうがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+小青龍湯	しょうせいりゅうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大青龍湯	だいせいりゅうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+文蛤湯	ぶんこうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+文蛤散	ぶんこうさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+越婢湯	えっぴとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+越婢加半夏湯	えっぴかはんげとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+葛根加半夏湯	かっこんかはんげとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+葛根黄連黄芩湯	かっこんおうれんおうごんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+葛根黃連黃芩湯	かっこんおうれんおうごんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+柴胡加芒消湯	さいこかぼうしょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+柴胡去半夏加括蔞湯	さいこきょはんげかかろうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+柴胡桂枝乾薑湯	さいこけいしかんきょうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+柴胡加龍骨牡蠣湯	さいこかりゅうこつぼれいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+柴胡加龍骨牡蛎湯	さいこかりゅうこつぼれいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+白虎湯	びゃっことう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+白虎加人參湯	びゃっこかにんじんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+白虎加桂枝湯	びゃっこかけいしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+小承気湯	しょうじょうきとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+小承氣湯	しょうじょうきとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+厚朴三物湯	こうぼくさんもつとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+厚朴七物湯	こうぼくしちもつとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大承氣湯	だいじょうきとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+大黄黄連瀉心湯	だいおうおうれんしゃしんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大黃黃連瀉心湯	だいおうおうれんしゃしんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+瀉心湯	しゃしんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+附子瀉心湯	ぶししゃしんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大黄附子湯	だいおうぶしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大黃附子湯	だいおうぶしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大黃甘草湯	だいおうかんぞうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+調胃承氣湯	ちょういじょうきとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+橘皮大黃朴消湯	きっぴだいおうぼくしょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+橘皮大黄朴消湯	きっぴだいおうぼくしょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桃核承氣湯	とうかくじょうきとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+大黃牡丹皮湯	だいおうぼたんぴとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+大黄甘遂湯	だいおうかんずいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大黃甘遂湯	だいおうかんずいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+下瘀血湯	げおけつとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+抵当湯	ていとうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+抵當湯	ていとうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+抵當丸	ていとうがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+抵当丸	ていとうがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+土瓜根散	どかこんさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+甘草湯	かんぞうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+排膿湯	はいのうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+芍藥甘草湯	しゃくやくかんぞうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+芍藥甘草附子湯	しゃくやくかんぞうぶしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+芍薬甘草附子湯	しゃくやくかんぞうぶしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+甘遂半夏湯	かんずいはんげとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+甘草小麥大棗湯	かんぞうしょうばくたいそうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+甘草粉蜜湯	かんぞうふんみつとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+生姜甘草湯	しょうきょうかんぞうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+生薑甘草湯	しょうきょうかんぞうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+甘草乾薑湯	かんぞうかんきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+甘草乾姜湯	かんぞうかんきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+乾薑附子湯	かんきょうぶしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+乾姜附子湯	かんきょうぶしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+四逆湯	しぎゃくとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+通脈四逆湯	つうみゃくしぎゃくとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+四逆加人參湯	しぎゃくかにんじんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+四逆加人参湯	しぎゃくかにんじんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+茯苓四逆湯	ぶくりょうしぎゃくとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+通脈四逆加猪膽汁湯	つうみゃくしぎゃくかちょたんじゅうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+通脈四逆加猪胆汁湯	つうみゃくしぎゃくかちょたんじゅうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+白通湯	はくつうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+白通加猪膽汁湯	はくつうかちょたんじゅうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+白通加猪胆汁湯	はくつうかちょたんじゅうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+眞武湯	しんぶとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+附子湯	ぶしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+附子粳米湯	ぶしこうべいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+赤丸	せきがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大烏頭煎	だいうずせん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+烏頭湯	うずとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+薏苡附子散	よくいぶしさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+薏苡附子敗醬散	よくいぶしはいしょうさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+天雄散	てんゆうさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+蜀漆散	しょくしつさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+梔子豉湯	ししししとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+梔子甘草豉湯	ししかんぞうしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+梔子生姜豉湯	しししょうきょうしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+梔子生薑豉湯	しししょうきょうしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+枳実梔子豉湯	きじつしししとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+枳實梔子豉湯	きじつしししとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+枳実梔子大黄豉湯	きじつししだいおうしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+枳實梔子大黃豉湯	きじつししだいおうしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大黄消石湯	だいおうしょうせきとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大黃消石湯	だいおうしょうせきとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+梔子蘗皮湯	ししはくひとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+梔子厚朴湯	ししこうぼくとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+梔子乾姜湯	ししかんきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+梔子乾薑湯	ししかんきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大陷胸湯	だいかんきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大陥胸湯	だいかんきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大陷胸丸	だいかんきょうがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大陥胸丸	だいかんきょうがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+小陥胸湯	しょうかんきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+小陷胸湯	しょうかんきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+枳実薤白桂枝湯	きじつがいはくけいしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+枳實薤白桂枝湯	きじつがいはくけいしとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+括蔞薤白白酒湯	かろがいはくはくしゅとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+括蔞薤白半夏湯	かろがいはくはんげとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+瓜蔕散	かていさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+小半夏湯	しょうはんげとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大半夏湯	だいはんげとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+生姜半夏湯	しょうきょうはんげとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+生薑半夏湯	しょうきょうはんげとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+半夏苦酒湯	はんげくしゅとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+半夏乾薑散	はんげかんきょうさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+半夏乾姜散	はんげかんきょうさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+厚朴生薑半夏甘草人參湯	こうぼくしょうきょうはんげかんぞうにんじんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+厚朴生姜半夏甘草人参湯	こうぼくしょうきょうはんげかんぞうにんじんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+乾薑人參半夏丸	かんきょうにんじんはんげがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+乾姜人参半夏丸	かんきょうにんじんはんげがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+乾薑黃連黃芩人參湯	かんきょうおうれんおうごんにんじんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+乾姜黄連黄芩人参湯	かんきょうおうれんおうごんにんじんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+黃連湯	おうれんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+甘草瀉心湯	かんぞうしゃしんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+生姜瀉心湯	しょうきょうしゃしんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+生薑瀉心湯	しょうきょうしゃしんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+旋覆花代赭石湯	せんぷくかたいしゃせきとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+吳茱萸湯	ごしゅゆとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+黄連阿膠湯	おうれんあきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+黃連阿膠湯	おうれんあきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+黄芩湯	おうごんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+黃芩湯	おうごんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+黃芩加半夏生薑湯	おうごんかはんげしょうきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+黄芩加半夏生姜湯	おうごんかはんげしょうきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+六物黄芩湯	ろくもつおうごんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+六物黃芩湯	ろくもつおうごんとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+三物黃芩湯	さんもつおうごんとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+白頭翁湯	はくとうおうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+白頭翁加甘草阿膠湯	はくとうおうかかんぞうあきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+木防已去石膏加茯苓芒消湯	もくぼういきょせっこうかぶくりょうぼうしょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+防已茯苓湯	ぼういぶくりょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+防已黃耆湯	ぼういおうぎとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+枳朮湯	きじゅつとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+枳実芍薬散	きじつしゃくやくさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+枳實芍藥散	きじつしゃくやくさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+排膿散	はいのうさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝生姜枳実湯	けいししょうきょうきじつとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝生薑枳實湯	けいししょうきょうきじつとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+橘皮枳實生薑湯	きっぴきじつしょうきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+橘皮枳実生姜湯	きっぴきじつしょうきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+橘皮湯	きっぴとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+橘皮竹茹湯	きっぴちくじょとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+芎歸膠艾湯	きゅうききょうがいとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+赤石脂禹餘糧湯	しゃくせきしうよりょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桃花湯	とうかとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+蜜煎導	みつせんどう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大猪膽汁	だいちょたんじゅう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大猪胆汁	だいちょたんじゅう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+己椒藶黄丸	きしょうれきおうがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+己椒藶黃丸	きしょうれきおうがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+葶藶大棗瀉肺湯	ていれきたいそうしゃはいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+十棗湯	じっそうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桔梗白散	ききょうはくさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+走馬湯	そうばとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+備急圓	びきゅうえん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+備急円	びきゅうえん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+礬石湯	ばんせきとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+消石礬石散	しょうせきばんせきさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+礬石丸	ばんせきがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+蛇床子散	じゃしょうしさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+竹葉石膏湯	ちくようせっこうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+麥門冬湯	ばくもんどうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+雄黃熏	ゆうおうくん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+雄黄熏	ゆうおうくん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+頭風摩散	ずふうまさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+皂莢丸	そうきょうがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+葦莖湯	いけいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+當歸生薑羊肉湯	とうきしょうきょうようにくとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+当帰生姜羊肉湯	とうきしょうきょうようにくとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+蒲灰散	ほかいさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+滑石白魚散	かっせきはくぎょさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+猪膏髮煎	ちょこうはつせん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+栢葉湯	はくようとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+黄土湯	おうどとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+黃土湯	おうどとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+鷄屎白散	けいしはくさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+鶏屎白散	けいしはくさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+蜘蛛散	ちちゅさん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+當歸芍藥散	とうきしゃくやくさん	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+歸母苦參丸	きぼくじんがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+帰母苦参丸	きぼくじんがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+狼牙湯	ろうがとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+小兒疳蟲蝕齒方	しょうにかんちゅうしょくしほう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+当帰四逆湯	とうきしぎゃくとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+當歸四逆湯	とうきしぎゃくとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+当帰四逆加吳茱萸生姜湯	とうきしぎゃくかごしゅゆしょうきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+當歸四逆加吳茱萸生薑湯	とうきしぎゃくかごしゅゆしょうきょうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+麻黃連軺赤小豆湯	まおうれんしょうせきしょうずとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+麻黄連軺赤小豆湯	まおうれんしょうせきしょうずとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+射干麻黃湯	やかんまおうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+射干麻黄湯	やかんまおうとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝芍藥知母湯	けいししゃくやくちもとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+桂枝芍薬知母湯	けいししゃくやくちもとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+當歸建中湯	とうきけんちゅうとう	ツムラ医療用漢方製剤 五十音順索引（山口大学薬剤部） https://ds.cc.yamaguchi-u.ac.jp/~yakuzai/kanpouyakuitiran.pdf	確認済
+續命湯	ぞくめいとう	類聚方広義アプリのデータの読み（出典未照合）	要確認
+烏梅圓	うばいえん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+烏梅円	うばいえん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大黄䗪蟲丸	だいおうしゃちゅうがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+大黃䗪蟲丸	だいおうしゃちゅうがん	類聚方広義アプリのデータの読み（出典未照合）	要確認
+胃内停水	いないていすい	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+瘀血	おけつ	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+活血	かっけつ	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+肝気鬱結	かんきうっけつ	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+気鬱	きうつ	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+気逆	きぎゃく	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+驚悸	きょうき	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+胸脇苦満	きょうきょうくまん	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+下疳	げかん	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+血虚	けっきょ	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+解表	げひょう	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+消渇	しょうかち	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php（読みが2通り：しょうかち・しょうかつ）	先生確認
+少陽病	しょうようびょう	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+除煩	じょはん	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+津液	しんえき	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+心下痞	しんかひ	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+心煩	しんはん	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php（読みが2通り：しんはん・しんぱん）	先生確認
+水毒	すいどく	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+痰飲	たんいん	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+煩躁	はんそう	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+脾胃	ひい	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+腹脹	ふくちょう	東京生薬協会 新常用和漢薬集 用語解説 https://www.tokyo-shoyaku.com/wakan_yougo.php	確認済
+悪風	おふう	https://www.kabaya-pharmacy.co.jp/kanpo/dictionary/index.html ／ https://www.wakan-iyaku.gr.jp/wp-content/uploads/2014/10/1_bessi.pdf（和漢医薬学会 漢方用語集）	確認済
+悪寒	おかん	https://www.kabaya-pharmacy.co.jp/kanpo/dictionary/index.html	確認済
+悪心	おしん	https://www.futabakanpo.co.jp/posts/serialization/4857/	確認済
+瞑眩	めんげん	https://www.futabakanpo.co.jp/posts/serialization/4857/	確認済
+腹中雷鳴	ふくちゅうらいめい	https://www.futabakanpo.co.jp/posts/serialization/4857/	確認済
+肌膚甲錯	きふこうさく	https://www.futabakanpo.co.jp/posts/serialization/4857/	確認済
+咽中炙肉	いんちゅうしゃにく	https://www.futabakanpo.co.jp/posts/serialization/4857/	確認済
+痞満	ひまん	https://www.futabakanpo.co.jp/posts/serialization/4857/	確認済
+百合病	びゃくごうびょう	https://www.futabakanpo.co.jp/posts/serialization/4857/	確認済
+往来寒熱	おうらいかんねつ	http://www.hal.msn.to/kankaisetu/kanpokai1764.html	確認済
+心中懊憹	しんちゅうおうのう	https://www.wakan-iyaku.gr.jp/wp-content/uploads/2014/10/1_bessi.pdf（和漢医薬学会 漢方用語集）	確認済
+心中懊悩	しんちゅうおうのう	http://www.hal.msn.to/kankaisetu/kanpokai1764.html	確認済
+鬱冒	うつぼう	http://www.hal.msn.to/kankaisetu/kanpokai1764.html	確認済
+嘔気	おうき	http://www.hal.msn.to/kankaisetu/kanpokai1764.html	確認済
+咽喉不利	いんこうふり	http://www.hal.msn.to/kankaisetu/kanpokai1764.html	確認済
+身疼痛	しんとうつう	http://www.hal.msn.to/kankaisetu/kanpokai1764.html	確認済
+自下利	じげり	https://www.wakan-iyaku.gr.jp/wp-content/uploads/2014/10/1_bessi.pdf（和漢医薬学会 漢方用語集）	確認済
+完穀下利	かんこくげり	https://www.wakan-iyaku.gr.jp/wp-content/uploads/2014/10/1_bessi.pdf（和漢医薬学会 漢方用語集）	確認済
+下利清穀	げりせいこく	https://www.wakan-iyaku.gr.jp/wp-content/uploads/2014/10/1_bessi.pdf（和漢医薬学会 漢方用語集）	確認済
+熱利	ねつり	https://www.wakan-iyaku.gr.jp/wp-content/uploads/2014/10/1_bessi.pdf（和漢医薬学会 漢方用語集）	確認済
+協熱利	きょうねつり	https://www.wakan-iyaku.gr.jp/wp-content/uploads/2014/10/1_bessi.pdf（和漢医薬学会 漢方用語集）	確認済
+怔忡	せいちゅう	https://www.wakan-iyaku.gr.jp/wp-content/uploads/2014/10/1_bessi.pdf（和漢医薬学会 漢方用語集）	確認済
+心気不定	しんきふてい	https://www.wakan-iyaku.gr.jp/wp-content/uploads/2014/10/1_bessi.pdf（和漢医薬学会 漢方用語集）	確認済
+譫語	せんご	https://jisho.org/search/%E8%AD%AB%20%23kanji（JMdict）	確認済
+五心煩熱	ごしんはんねつ	https://tmotsubo.com/89massage/class/6959/	確認済

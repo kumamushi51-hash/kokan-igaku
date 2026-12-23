@@ -9,7 +9,7 @@
   ふつうの行                   … 現代語訳・解説（女性の声）
   空行                         … 短い間
   ---                          … 長い間（大きな区切り）
-読み辞書: 皇漢医学の work/audio/yomi.tsv ＋ ruijuho/work/audio/yomi.tsv（後者優先、長い表記から順に置換）
+読み辞書: 皇漢医学の work/audio/yomi.tsv ＋ ruijuho/work/audio/yomi.tsv ＋ shared/audio/yomi_kampo.tsv（後ろほど優先、長い表記から順に置換）
 出力: ruijuho/audio/NNN_<id>.mp3 と ruijuho/audio/index.html（GitHub Pages で再生できる一覧）
 台本か辞書が変わった方剤だけ作り直す（ruijuho/audio/manifest.json にハッシュを記録）。
 """
@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS = ROOT / "ruijuho/work/audio/scripts"
 YOMI_BASE = ROOT / "work/audio/yomi.tsv"
 YOMI = ROOT / "ruijuho/work/audio/yomi.tsv"
+YOMI_SHARED = ROOT / "shared/audio/yomi_kampo.tsv"  # 3冊共通・出典つき（最優先）
 OUT = ROOT / "ruijuho/audio"
 VOICE_N = ("ja-JP-NanamiNeural", "-3%")   # 解説・現代語訳
 VOICE_K = ("ja-JP-KeitaNeural", "-12%")   # 書き下し文
@@ -31,13 +32,13 @@ VERSION = "1"
 
 def load_yomi():
     d = {}
-    for f in (YOMI_BASE, YOMI):  # 後から読む類聚方広義の辞書を優先
+    for f in (YOMI_BASE, YOMI, YOMI_SHARED):  # 後から読むものを優先（共通辞書が最優先）
         if not f.exists():
             continue
         for ln in f.read_text(encoding="utf-8").splitlines():
             if not ln.strip() or ln.startswith("#") or "\t" not in ln:
                 continue
-            a, b = ln.split("\t", 1)
+            a, b = ln.split("\t")[:2]
             d[a.strip()] = b.strip()
     pairs = list(d.items())
     pairs.sort(key=lambda p: -len(p[0]))
