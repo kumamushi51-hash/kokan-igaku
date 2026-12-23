@@ -1,0 +1,16 @@
+{
+  "name": "方伎雑誌 治験・医論検索",
+  "short_name": "方伎雑誌",
+  "description": "尾台榕堂『方伎雑誌』の治験・医論を症状と方剤から検索",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edeef0",
+  "theme_color": "#5b3a6b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

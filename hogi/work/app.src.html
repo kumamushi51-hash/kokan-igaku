@@ -1,0 +1,300 @@
+<title>方伎雑誌 治験・医論検索</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 左に方剤の目次、右に一方剤の頁。上部に症状検索。皇漢医学アプリと同じ作り（色は紫） */
+:root{
+  --bg:#edeef0; --paper:#fafafb; --ink:#24232b; --muted:#63616d; --line:#cfced6;
+  --ai:#5b3a6b; --ai-soft:#e9e0ee; --shu:#b23a2a; --shu-soft:#f3e0dc; --hl:#f2e6a8; --br:#8a7f74;
+  --f-disp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#18171c; --paper:#201f26; --ink:#e8e6ed; --muted:#a19eab; --line:#37353f;
+  --ai:#c3a1d6; --ai-soft:#33293a; --shu:#e07a68; --shu-soft:#3a2522; --hl:#5a4f1f; --br:#9b8f84; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#18171c; --paper:#201f26; --ink:#e8e6ed; --muted:#a19eab; --line:#37353f;
+  --ai:#c3a1d6; --ai-soft:#33293a; --shu:#e07a68; --shu-soft:#3a2522; --hl:#5a4f1f; --br:#9b8f84; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.85;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:14px 12px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;max-width:1180px;margin:0 auto}
+h1{font-family:var(--f-disp);font-size:22px;margin:0;letter-spacing:.08em}
+.sub{color:var(--muted);font-size:12px}
+.search{display:flex;gap:8px;max-width:1180px;margin:10px auto 0}
+.search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+.search input:focus{outline:2px solid var(--ai);outline-offset:1px}
+.hint{max-width:1180px;margin:6px auto 0;font-size:12px;color:var(--muted)}
+.hint button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:1px 10px;margin:2px 2px 0 0;cursor:pointer}
+#navbtn{display:none}
+.tabs{display:flex;gap:6px;max-width:1180px;margin:10px auto 0}
+.tabs button{font:inherit;font-size:14px;padding:5px 16px;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px 6px 0 0;background:var(--paper);color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--ai)}
+.fm p.intro{font-size:14px;color:var(--muted);background:var(--bg);border-radius:6px;padding:10px 14px;margin:12px 0 0}
+.fm .para{border-top:1px solid var(--line);padding:16px 0}
+.fm .para:first-of-type{border-top:0}
+.fm .para h4{font-family:var(--f-disp);font-size:16px;margin:0 0 6px;color:var(--ai)}
+.wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;max-width:1180px;margin:18px auto 0}
+nav{position:sticky;top:225px;align-self:start;font-size:14px;max-height:calc(100vh - 245px);overflow:auto}
+nav h3{font-family:var(--f-disp);font-size:13px;color:var(--muted);letter-spacing:.15em;margin:14px 0 4px;font-weight:500}
+nav a{display:block;padding:5px 10px;border-left:3px solid transparent;color:var(--ink);text-decoration:none;border-radius:0 4px 4px 0}
+nav a:hover{background:var(--ai-soft)}
+nav a.on{border-left-color:var(--ai);background:var(--ai-soft);font-weight:700}
+nav .no{font-size:11px;color:var(--muted);margin-right:4px}
+main{min-width:0}
+.results{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:18px}
+.results h2{font-size:14px;margin:0 0 8px;color:var(--muted);font-weight:700}
+.hit{display:block;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.hit:first-of-type{border-top:0}
+.hit b{font-family:var(--f-disp);font-size:17px}
+.hit .where{font-size:12px;color:var(--ai);margin-left:8px}
+.hit p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+mark{background:var(--hl);color:inherit;padding:0 1px}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:24px clamp(16px,3vw,36px)}
+.page h2{font-family:var(--f-disp);font-size:30px;margin:0;letter-spacing:.1em}
+.page h2 small{font-family:var(--f-body);font-size:13px;color:var(--muted);letter-spacing:0;margin-left:10px;font-weight:400}
+.meta{color:var(--muted);font-size:12.5px;margin-top:2px}
+.meta a{color:var(--ai)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:var(--bg);cursor:pointer;color:var(--ink);font-family:inherit}
+.tag:hover{border-color:var(--ai)}
+.modebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:var(--paper);color:var(--ink);padding:4px 12px;cursor:pointer;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--ai);color:var(--paper);font-weight:700}
+.toc{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:10px 0 0}
+.toc a{color:var(--ai)}
+section{margin-top:30px}
+section>h3{font-family:var(--f-disp);font-size:19px;margin:0 0 12px;padding-bottom:4px;border-bottom:2px solid var(--ink);letter-spacing:.08em}
+.small{font-size:13px;color:var(--muted)}
+.kaki{font-family:var(--f-disp);font-size:16.5px}
+.yaku{font-size:15px}
+.lbl{display:inline-block;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 5px;margin-right:6px;font-family:var(--f-body);letter-spacing:0;vertical-align:2px}
+.br{color:var(--br)}
+.txt>div{margin:4px 0}
+body[data-mode="kaki"] .yaku{display:none}
+body[data-mode="yaku"] .kaki{display:none}
+body:not([data-mode="both"]) .lbl{display:none}
+table.herbs{border-collapse:collapse;font-size:15px;margin:4px 0 10px}
+table.herbs th,table.herbs td{border-bottom:1px solid var(--line);padding:4px 14px 4px 0;text-align:left;font-weight:400}
+table.herbs th{font-size:12px;color:var(--muted)}
+table.herbs td:first-child{font-family:var(--f-disp);font-size:17px;font-weight:700}
+.jo{border-top:1px solid var(--line);padding:16px 0}
+.jo:first-of-type{border-top:0;padding-top:4px}
+.jo .no{font-family:var(--f-disp);font-weight:700;color:var(--ai);margin-right:6px}
+.jo .src{font-size:12px;color:var(--muted)}
+.tc{margin:10px 0 0;padding:10px 14px;background:var(--ai-soft);border-left:3px solid var(--ai);border-radius:0 6px 6px 0}
+.tc .h{font-size:12px;font-weight:700;color:var(--ai)}
+.tc a,.jo .src a,.meta a{color:var(--ai)}
+.tc .h span{font-weight:400;color:var(--muted);margin-left:6px}
+.tc .kaki{font-size:15.5px}
+.an{margin:10px 0 0;padding:8px 14px;border:1px dashed var(--line);border-radius:6px}
+.an .h{font-size:12px;font-weight:700;color:var(--muted)}
+.check{background:var(--shu-soft);border-radius:6px;padding:10px 16px 10px 30px;margin:0;font-size:13.5px}
+.check li{margin:2px 0}
+.note{font-size:13px;color:var(--muted);background:var(--bg);border-radius:6px;padding:10px 14px}
+footer{max-width:1180px;margin:28px auto 0;font-size:12px;color:var(--muted)}
+footer a{color:var(--ai)}
+@media (max-width:760px){
+  .wrap{grid-template-columns:1fr}
+  #navbtn{display:block;width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);margin-top:8px}
+  nav{position:static;max-height:none;display:none}
+  nav.open{display:block}
+  .page h2{font-size:26px}
+}
+
+.badge{display:inline-block;font-size:11.5px;border-radius:4px;padding:0 8px;background:var(--ai-soft);color:var(--ai);font-weight:700;margin-right:6px}
+.badge.m{background:var(--shu-soft);color:var(--shu)}
+.page h2{font-size:25px;line-height:1.5;letter-spacing:.04em}
+.kaki{font-size:17px;line-height:2.05}.yaku{font-size:15.5px;line-height:2}
+.kaki rt{font-family:var(--f-body);font-size:.5em;color:var(--muted)}
+.pair{border-top:1px solid var(--line);padding:14px 0}.pair:first-of-type{border-top:0;padding-top:0}
+.pair>div+div{margin-top:8px}
+dl.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:14.5px}
+dl.sum dt{color:var(--muted);font-size:13px}dl.sum dd{margin:0}
+.fl{font-size:12.5px;color:var(--ai)}.box a{color:var(--ai)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:28px;font-size:14px}.pn a{color:var(--ai)}
+nav button.g{display:block;width:100%;text-align:left;font:inherit;border:0;background:none;color:var(--ink);padding:5px 10px;cursor:pointer;border-radius:4px}
+nav button.g:hover{background:var(--ai-soft)}nav button.g small{color:var(--muted)}
+.tabs{flex-wrap:wrap}
+@media (max-width:760px){.page h2{font-size:21px}.tabs button{padding:5px 11px;font-size:13.5px}dl.sum{grid-template-columns:1fr;gap:0}dl.sum dd{margin-bottom:8px}}
+</style>
+<header>
+  <div class="top"><h1>方伎雑誌</h1><span class="sub">尾台榕堂　治験・医論を症状と方剤から検索</span></div>
+  <div class="search"><input id="q" type="search" placeholder="症状・方剤・ことばで検索（例：腹痛、回虫、小陥胸湯）" autocomplete="off" enterkeyhint="search"></div>
+  <div class="hint" id="hint"></div>
+  <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="wa">話の順</button><button type="button" role="tab" data-tab="fang">方剤から</button><button type="button" role="tab" data-tab="sho">症状から</button><button type="button" role="tab" data-tab="memo" id="memotab">メモ</button></div>
+  <button id="navbtn" type="button" aria-expanded="false">目次を開く</button>
+</header>
+<div class="wrap"><nav id="nav"></nav><main><div class="results" id="results" hidden></div><div id="page"></div></main></div>
+<footer>底本：尾台榕堂『方伎雑誌』全3巻（錦森堂、明治3年序）、<a href="https://dl.ndl.go.jp/pid/833382" target="_blank" rel="noopener">国立国会図書館デジタルコレクション</a>。見出しと現代語訳は学習用の試訳です。記載は江戸末〜明治初期の医学によるもので、現在の診療の指針ではありません。</footer>
+<script>
+/*__MEMO__*/
+</script>
+<script>
+/*__DATA__*/
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PID={1:"833382",2:"833383",3:"833384"}, KAN=["","一","二","三"];
+// id「v1-k08L1」＝巻1・コマ8・左頁で始まる1つめの話。並びも id から決まる
+const pos=e=>{ const m=e.id.match(/^v(\d)-k(\d+)([RL])(\d)$/); return +m[1]*1e5+ +m[2]*100+(m[3]==="L"?50:0)+ +m[4] };
+const D=(window.HOGI_DATA||[]).slice().sort((a,b)=>pos(a)-pos(b));
+const EX=["腹痛","回虫","やせ","薬能","診察"];
+// 「漢字（よみ）」を振り仮名に。直前の漢字まで含めたくないときは「父母｜曰（いわく）」のように｜で始まりを示す
+const ruby=s=>esc(s).replace(/｜?([一-龥々䀀-䶿]+)（([ぁ-んー]+)）/g,'<ruby>$1<rt>$2</rt></ruby>');
+const noRuby=s=>String(s||"").replace(/｜|（[ぁ-んー]+）/g,"");
+const SYN = {
+  "やせ":["羸痩","痩削","柴痩","羸憊","やせ"], "回虫":["蛔","回虫"], "寄生虫":["蛔","回虫"], "疳":["疳労","疳"], "寝たきり":["伏枕","寝たきり"], "結核":["労瘵","疳労","結核"],
+  "泣く":["悲傷","哭","啼哭","悲泣","泣"], "鼻血":["衄","衄血","鼻血"], "はなぢ":["衄","鼻血"],
+  "寒気":["悪寒","惡寒","嗇嗇","寒気"], "さむけ":["悪寒","惡寒","寒気"], "ぞくぞく":["悪寒","嗇嗇","ぞくぞく"],
+  "風が嫌":["悪風","惡風","風を嫌"], "かぜ":["中風","かぜ","外邪"], "風邪":["中風","かぜ","外邪"],
+  "汗":["自汗","汗出","汗"], "冷え":["冷","厥冷","冷え"], 
+  "熱":["発熱","發熱","煩熱","熱"], "夕方":["日晡所","夕方"],
+  "頭痛":["頭痛","頭微痛","頭項強痛"], "首":["項","頭項"], "うなじ":["項","頭項"],
+  "のぼせ":["上衝","気上衝","のぼせ","突き上げ"],
+  "みぞおち":["心下","心下痞","心下悶","みぞおち"], "つかえ":["痞","心下痞","つかえ"], "胃":["心下","みぞおち"],
+  "吐き気":["嘔","乾嘔","嘔逆","吐き気","からえずき"], "えずき":["乾嘔","からえずき"], "嘔吐":["吐","嘔吐","吐く"],
+  "下痢":["下利","下痢","自利","清穀"],
+  "腹痛":["腹痛","腹中痛"], "お腹が張る":["腹脹滿","腹満","腹が張"], "腹部膨満":["腹脹滿","腹満","腹が張"],
+  "体の痛み":["身疼痛","身痛","身體疼痛","体が痛","体の痛み"], "関節":["疼痛","身疼痛","関節"],
+  "のど":["咽喉痛","咽喉","のど"], "喉":["咽喉痛","咽喉","のど"], "咳":["咳","咳嗽"], "せき":["咳","咳嗽"],
+  "鼻水":["鼻鳴","鼻水"], "鼻づまり":["鼻鳴","鼻が詰ま","鼻づまり"], "膿":["膿","膿血"],
+  "産後":["産後","産后","產後"], "妊娠":["姙娠","妊娠","つわり"], "つわり":["姙娠","妊娠","つわり","不能食"],
+  "食欲がない":["不能食","食事がとれ"], "尿":["小便"], "小便":["小便"],
+  "腹直筋":["腹直筋","拘攣","攣急"], "けいれん":["けいれん","痙攣","攣急"], "いらいら":["いらいら","煩躁","煩"],
+  "むくみ":["むくみ","水腫","水気","浮腫"], "動悸":["動悸","悸"], "めまい":["めまい","眩","目眩","頭眩"],
+  "口渇":["口渇","渇","渴"], "のどが渇く":["口渇","渇","渴"], "胸が苦しい":["胸満","心下悶","重苦し"],
+  "突き上げ":["奔豚","上衝","突き上げ"], "酒":["酒客","酒"], "鍼":["鍼","刺"],
+  "ぜんそく":["喘","喘家","ぜんそく","喘鳴"], "喘息":["喘","喘家","ぜんそく"], "息苦しい":["喘","息苦し"], "しぶり腹":["裏急後重","しぶり腹"],
+  "寝汗":["盗汗","盜汗","寝汗"], "黄汗":["黄汗"], "黄疸":["黄家","黄疸","發黃","身黃"], "肩こり":["項背強","几几","肩こり","首のこわばり"], "首のこわばり":["項背強","項強","几几","こわば"],
+  "こわばり":["強","几几","こわば"], "破傷風":["破傷風"], "はしか":["麻疹","はしか"], "天然痘":["痘瘡"], "痔":["痔"], "腰痛":["腰痛","腰髖","腰脚"],
+  "疝":["疝"], "手足の冷え":["逆冷","手足の冷え","冷えあが"], "しびれ":["不仁","痺","しびれ"], "便秘":["不大便","大便難","便秘","大實痛","停滯"],
+  "痰":["痰飲","淡飲","痰","飲家"], "胸痛":["胸痺","胸の痛み","胸痛"], "おねしょ":["遺尿","おねしょ","夜尿"], "夜尿症":["遺尿","おねしょ","夜尿"],
+  "尿失禁":["小便不禁","小便失禁","尿失禁"], "腰の冷え":["腰中冷","腰以下冷","腰の冷え","腰髀冷"], "息切れ":["短氣","短気","息切れ"],
+  "目の病気":["眼目","雲翳","眵淚","目の"], "鳥目":["雀目","鳥目"], "立ちくらみ":["起則頭眩","起てば","立ちくらみ","頭眩"],
+  "排尿痛":["淋","淋瀝","莖中痛","排尿痛"], "膀胱炎":["淋","淋瀝","膀胱炎"], "血尿":["膿血","血尿"], "水を飲むと吐く":["水逆","水入則吐","水を飲むとすぐ吐"],
+  "回転性めまい":["冒眩","昏昏搖搖","迴轉","回転性めまい"], "吐き戻し":["胃反","反胃","吐き戻"], "陰嚢":["陰囊","陰嚢"], "不眠":["不得眠","眠れない","不眠"],
+  "脚気":["脚氣","脚気"], "インポテンツ":["陰痿","インポテンツ"], "おりもの":["白沃","帯下","白物","白帶","おりもの"], "貧血":["黃胖","貧血"], "陰部のかゆみ":["陰中痒","陰部のかゆみ"], "肛門のただれ":["蝕於肛","肛門のただれ"], "頻尿":["頻數","頻尿","數十行"],
+  "流産":["墮胎","流産"], "意識がない":["氣絕","昏冒","人事を省みず","意識"], "失神":["氣絕","暈倒","失神"], "乳児":["初生兒","乳児"],
+  "肺膿瘍":["肺癰","肺膿瘍"], "痛風":["痛風"], "インフルエンザ":["傷寒","インフルエンザ"], "多飲多尿":["消渴","多飲多尿"], "糖尿病":["消渴","糖尿病"],
+  "マラリア":["瘧","マラリア","間欠熱"], "目やに":["眵","目やに"], "まぶしい":["羞明","まぶし"], "丹毒":["丹毒","赤遊"],
+  "ひきつけ":["驚風","驚癇","搐搦","ひきつけ"], "皮膚病":["疥癬","皮膚病"], "足が萎える":["痿躄","足が萎え"],
+  "脇腹の張り":["胸脇苦滿","胸脇苦満","脇下","脇腹"], "寒気と熱が交互":["往來寒熱","往来寒熱","寒熱"], "蓄膿症":["鼻淵","腦漏","蓄膿"],
+  "おたふくかぜ":["痄腮","發頤","おたふく"], "耳鳴り":["耳鳴","啾啾","耳鳴り"], "血の道":["血道","血の道"], "てんかん":["癲癇","癇","てんかん"],
+  "胸焼け":["嘈雜","呑酸","吞酸","胸焼け"],
+  "しゃっくり":["噦","吃逆","しゃっくり"], "二日酔い":["宿醒","宿酲","二日酔い"], "熱中症":["暍","中熱","暑気あたり","熱中症"], "暑気あたり":["暍","中熱","暑気あたり"],
+  "歯痛":["齒牙疼痛","齲齒","歯痛","歯が痛"], "吐血":["吐血"], "脳卒中":["中風卒倒","卒倒","脳卒中","半身不随"], "半身不随":["偏枯","癱瘓","半身不随"],
+  "虫垂炎":["腸癰","虫垂炎"], "盲腸":["腸癰","虫垂炎"], "月経不順":["經水不調","經水不利","月経不順"], "生理不順":["經水不調","經水不利","月経不順"],
+  "無月経":["經閉","經水不利","無月経"], "瘀血":["瘀血","乾血","畜血","蓄血"], "打撲":["打撲","墮撲","打ち身"], "打ち身":["打撲","墮撲","打ち身"],
+  "物忘れ":["喜忘","健忘","物忘れ"], "回虫":["蚘虫","蛔","回虫"], "夜泣き":["夜啼","夜泣き"], "片側の痛み":["偏痛","片側の痛み"],
+  "ヒステリー":["藏躁","臟躁","ヒステリー"], "こむら返り":["腳攣急","脚攣急","こむら返り"], "扁桃炎":["喉痺","咽痛","扁桃炎"], "寄生虫":["蚘蟲","蚘虫","三虫","寄生虫"],
+  "よだれ":["涎","涎沫","よだれ"], "できもの":["瘡瘍","諸瘍","できもの"], "あくび":["欠伸","あくび"], "肺膿瘍":["肺癰","肺膿瘍"],
+  "コレラ":["霍亂","霍乱","コレラ"], "急性胃腸炎":["霍亂","霍乱","吐き下し","急性胃腸炎"], "冷や汗":["冷汗","脫汗","冷や汗"], "ショック":["脫汗","脈微欲絕","厥冷","ショック"],
+  "未消化便":["清穀","下利清穀","未消化"], "顔が赤い":["面赤","面色赤","顔が赤"], "ふらつき":["振振欲擗地","頭眩","ふらつ"], "ぴくつき":["瞤動","筋惕","ぴくつ"], "脱水":["亡血","脫汗","脱水"],
+  "腹鳴":["雷鳴","腹中雷鳴","漉漉","腹鳴"], "おなかが鳴る":["雷鳴","腹中雷鳴","腹鳴"], "寝汗":["盜汗","盗汗","寝汗"],
+  "胸のもやもや":["懊憹","虛煩","胸のもやもや"], "胸苦しい":["懊憹","虛煩","煩熱","胸苦し"], "梅毒":["黴毒","結毒","梅毒"],
+  "天然痘":["痘瘡","天然痘"], "半身不随":["偏枯","癱瘓","半身不随"], "頻尿":["小便頻數","小便數","頻尿"],
+  "遺精":["失精","遺精"], "勃起不全":["陰痿","勃起不全"],
+  "肝炎":["黄疸","發黃"], "結膜炎":["眼球黃赤","目の充血","結膜炎"], "目の充血":["眼球黃赤","目の充血"], "胸やけ":["嘈雜","胸やけ","胸焼け"], "食道がつかえる":["膈噎","食道がつかえる"], "昏睡":["昏昏不醒","傾眠","意識障害"], "病後":["差後","勞復","病後"], "ぶり返し":["勞復","ぶり返し"],
+  "狭心症":["胸痹","眞心痛","心痛徹背","狭心症"], "心筋梗塞":["眞心痛","心筋梗塞"], "背中に抜ける痛み":["徹背","胸から背中に抜ける痛み"], "はと胸":["龜胸","はと胸"], "食べるとすぐ吐く":["胃反","食入卽吐","食べるとすぐ吐く"], "肩が急にこわばる":["早打肩","肩背強急"], "横になれない":["不得臥","横になれない"],
+  "のどの異物感":["炙臠","梅核氣","のどの異物感"], "梅核気":["炙臠","梅核氣","梅核気"], "声がれ":["音啞","聲出","聲喝","声がれ","声が出ない"], "げっぷ":["噫氣","噯氣","乾噫","げっぷ"], "おくび":["噫氣","噯氣","げっぷ"], "呑酸":["吞酸","呑酸"], "ベーチェット病":["狐惑","ベーチェット"], "口内炎":["狐惑","咽中生瘡","口内炎"], "微熱が続く":["骨蒸","勞熱","微熱が続く"], "からえずき":["乾嘔","からえずき"],
+  "ほてり":["煩熱","ほてり"], "手足のほてり":["四肢煩熱","手掌足心煩熱","手足のほてり"], "赤痢":["痢疾","熱利","熱痢","膿血","赤痢"], "血便":["便膿血","便血","清血","血便"], "出血":["失血","血症","出血"], "涙目":["風淚","涙目"], "片頭痛":["頭痛","片頭痛"], "肛門の灼熱感":["肛門灼熱","肛中焮熱","肛門の灼熱感"],
+  "顔色が黒い":["黧黑","面色黧黑","顔色が黒"], "体が重い":["身重","體重","体が重"], "多汗":["汗出","多汗","汗かき"], "骨髄炎":["附骨疽","骨髄炎"], "下半身のむくみ":["腰以下當腫","下半身のむくみ"],
+  "歯槽膿漏":["骨槽風","歯槽膿漏"], "首のしこり":["結核","首のしこり"], "胸が詰まる":["胸中氣塞","愊愊","胸が詰ま"], "空腹感":["饑","心懸","空腹感"], "心不全":["支飲","心不全"], "悪露":["惡露","悪露"],
+  "不整脈":["結代","結悸","不整脈","脈が飛ぶ"], "脈が飛ぶ":["結代","脈が飛ぶ"], "夜盲症":["雀目","夜盲症","鳥目"],
+  "関節リウマチ":["歷節","肢節疼痛","痛風","関節リウマチ"], "ヘルニア":["陰狐疝","狐疝","疝","ヘルニア"], "脱腸":["陰狐疝","狐疝","脱腸"],
+  "虫歯":["蝕齒","疳蟲","虫歯"], "喘鳴":["水鷄聲","喘鳴"], "しもやけ":["手足厥寒","しもやけ"], "肺結核":["骨蒸","勞嗽","肺痿","結核"],
+};
+function terms(q){
+  const out=new Set();
+  q.split(/[\s　、,]+/).filter(Boolean).forEach(w=>{
+    out.add(w);
+    if(SYN[w]){ SYN[w].forEach(x=>out.add(x)); return }
+    const ks=Object.keys(SYN).filter(k=>k.includes(w)||w.includes(k)).sort((a,b)=>b.length-a.length);
+    if(ks.length) SYN[ks[0]].forEach(x=>out.add(x));
+  });
+  return [...out];
+}
+
+const mk=(k,id,a,label)=>KKMemo.attrs(k,id,a,label), mbox=k=>KKMemo.box(k);
+const koma=(v,k)=>`<a href="https://dl.ndl.go.jp/pid/${PID[v]}/1/${parseInt(k)}" target="_blank" rel="noopener">コマ${esc(k)}</a>`;
+let tab="wa", cur="";
+const link=e=>`<a href="#${e.id}" data-goto="${e.id}">${esc(e.title)}</a>`;
+function groups(f){ const m=new Map(); D.forEach(e=>f(e).forEach(k=>{ if(!m.has(k)) m.set(k,[]); m.get(k).push(e) })); return [...m.entries()].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],"ja")) }
+function navHTML(){
+  let h="";
+  if(tab==="memo"){ const ids=new Set(KKMemo.list().map(([k,v])=>v.id)); h=`<h3>メモ</h3><a href="#memos" data-goto="memos">メモ一覧</a><h3>メモのある話</h3>`+(D.filter(e=>ids.has(e.id)).map(link).join("")||`<p class="small">まだありません</p>`) }
+  else if(tab==="fang"){ h=groups(e=>(e.fang||[]).map(f=>f.n)).map(([k,es])=>`<h3>${esc(k)}</h3>`+es.map(link).join("")).join("")||`<p class="small">まだありません</p>` }
+  else if(tab==="sho"){ h=`<h3>症状（治験）</h3>`+groups(e=>e.kind==="治験"?e.tags||[]:[]).map(([k,es])=>`<button type="button" class="g" data-q="${esc(k)}">${esc(k)} <small>${es.length}</small></button>`).join("") }
+  else { let v=0; D.forEach(e=>{ if(e.vol!==v){ v=e.vol; h+=`<h3>巻${KAN[v]}</h3>` } h+=`<a href="#${e.id}" data-goto="${e.id}"><span class="no">${esc(e.kind)}</span>${esc(e.title)}</a>` }) }
+  return h+`<h3>このアプリについて</h3><a href="#about" data-goto="about">凡例</a>`;
+}
+function setTab(t){ tab=t; $("#nav").innerHTML=navHTML(); document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab)); on() }
+function on(){ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.goto===cur)) }
+function about(){ return `<div class="page"><h2>凡例</h2><section><h3>この本について</h3><p>『方伎雑誌』は、『類聚方広義』の著者 尾台榕堂の随筆で、全3巻です。治験、医論、生薬や製薬の話などが、一つ書きで並んでいます。</p></section><section><h3>表示</h3><ul>
+<li><b>原文</b>：原本は漢字カタカナ交じりの文です。ひらがな・新字体に直し、句読点・濁点・段落・振り仮名を補いました。漢文の引用は書き下します。</li>
+<li><b>見出し・種類・症状・方剤の索引</b>：原本にはなく、このアプリで付けたものです。症状は現代のことばに言い換えています。</li>
+<li><b>コマ</b>：国立国会図書館デジタルコレクションの画像番号（1コマ＝見開き、R＝右頁、L＝左頁）。押すと原本画像が開きます。</li>
+<li><b>要確認</b>：判読や解釈に迷った点です。</li><li><b>メモ</b>：原文・現代語訳の段をタップすると、その下にメモを書けます。</li></ul></section>
+<section><h3>現在の収録</h3><p>試作版です。巻一の冒頭5話と、治験の見本として1話（巻一・廿丁）を収めています。</p></section></div>` }
+const MODES=[["both","原文＋訳"],["kaki","原文"],["yaku","現代語訳"]];
+function render(id){
+  if(id==="memos"){ cur=id; setTab("memo"); KKMemo.renderList($("#page")); return }
+  if(id==="about"){ cur=id; on(); $("#page").innerHTML=about(); return }
+  const i=Math.max(0,D.findIndex(x=>x.id===id)), e=D[i]; if(!e) return; cur=e.id; on();
+  const T=e.title, I=e.id, g=e.gen.split("\n"), y=e.yaku.split("\n");
+  let h=`<div class="page"><div><span class="badge">${esc(e.kind)}</span>${e.mihon?`<span class="badge m">治験の見本</span>`:""}</div><h2>${esc(T)}</h2><div class="meta">巻${KAN[e.vol]}　原本：${koma(e.vol,e.koma[0])}${e.koma[1]!==e.koma[0]?"〜"+koma(e.vol,e.koma[1]):""}</div>`;
+  h+=`<div class="tags">${(e.tags||[]).map(t=>`<button class="tag" data-q="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
+  if(e.kind==="治験"){ h+=`<section class="box"><h3>要点</h3><dl class="sum">${e.kanja?`<dt>患者</dt><dd>${esc(e.kanja)}</dd>`:""}`+
+    `<dt>処方</dt><dd>${(e.fang||[]).map(f=>`<div><b>${esc(f.n)}</b>${f.role?`　<span class="small">${esc(f.role)}</span>`:""}${(f.link||[]).map(([n,x])=>`　<a class="fl" href="../ruijuho/#${x}">類聚方広義「${esc(n)}」</a>`).join("")}</div>`).join("")}</dd>`+
+    (e.shoken||[]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")+
+    (e.keika?`<dt>経過</dt><dd>${e.keika.map(([k,v])=>`<div><b>${esc(k)}</b>　${esc(v)}</div>`).join("")}</dd>`:"")+`</dl></section>` }
+  h+=`<section id="s-hon"><h3>本文</h3><div class="modebar" style="margin:0 0 14px;border:0;padding:0">表示：<span class="seg">${MODES.map(([v,l])=>`<button data-mode="${v}" aria-pressed="${document.body.dataset.mode===v}">${l}</button>`).join("")}</span><span class="small">段をタップするとメモを書けます</span></div>`+
+    g.map((p,k)=>`<div class="pair" id="p-${k+1}"><div${mk(`${I}|p${k+1}`,I,`p-${k+1}`,`${T}・第${k+1}段`)}><div class="kaki"><span class="lbl">原文</span>${ruby(p)}</div><div class="yaku"><span class="lbl">現代語訳</span>${esc(y[k]||"")}</div></div>${mbox(`${I}|p${k+1}`)}</div>`).join("")+`</section>`;
+  if((e.gochu||[]).length) h+=`<section><h3>語注</h3><dl class="sum">${e.gochu.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></section>`;
+  if((e.yoso||[]).length) h+=`<section class="box"><h3>ほかの本での引用</h3>${e.yoso.map(x=>`<div><a href="${esc(x.u)}">${esc(x.t)}</a></div>`).join("")}</section>`;
+  if((e.check||[]).length) h+=`<section><h3>要確認</h3><ul class="check">${e.check.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></section>`;
+  h+=`<div class="pn"><span>${D[i-1]?"← "+link(D[i-1]):""}</span><span>${D[i+1]?link(D[i+1])+" →":""}</span></div>`;
+  $("#page").innerHTML=h+"</div>";
+}
+function snip(s,ts){ let i=-1; for(const t of ts){ i=s.indexOf(t); if(i>=0)break } i=Math.max(0,i-30); return (i>0?"…":"")+s.slice(i,i+120)+"…" }
+function search(q){
+  const box=$("#results"); if(!q.trim()){ box.hidden=true; return }
+  const ts=terms(q), test=s=>s&&ts.some(t=>s.includes(t)), hits=[];
+  D.forEach(e=>{
+    const g=noRuby(e.gen).split("\n"), y=e.yaku.split("\n"), w=[], tg=(e.tags||[]).filter(test), fg=(e.fang||[]).map(f=>f.n).filter(test); let a="",x="";
+    if(test(e.title)) w.push("見出し"); if(fg.length) w.push("方剤："+fg.join("・")); if(tg.length) w.push("索引："+tg.join("・"));
+    const sh=(e.shoken||[]).find(z=>test(z[1])); if(sh) w.push("所見");
+    for(let k=0;k<y.length;k++){ if(test(y[k])||test(g[k])){ a=`p-${k+1}`; x=test(y[k])?y[k]:g[k]; w.push("本文"); break } }
+    if(w.length) hits.push({id:e.id,t:e.title,k:e.kind,w,x:x||y[0],a,s:(tg.length||fg.length||test(e.title)?2:0)+(x?1:0)});
+  });
+  hits.sort((a,b)=>b.s-a.s);
+  KKMemo.search(test).forEach(m=>hits.push({id:m.id,t:m.label,k:"メモ",w:[],x:m.text,a:m.a}));
+  const mark=s=>{ let h=esc(s.length>130?snip(s,ts):s); const r=[...new Set(ts)].filter(Boolean).sort((a,b)=>b.length-a.length).map(t=>esc(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")); return h.replace(new RegExp(r.join("|"),"g"),"<mark>$&</mark>") };
+  box.hidden=false;
+  box.innerHTML=`<h2>「${esc(q)}」の検索結果 ${hits.length}件${ts.length>1?`<span class="small">（${esc(ts.slice(0,8).join("・"))} を含めて検索）</span>`:""}</h2>`+(hits.length?hits.map(h=>`<a class="hit" href="#${h.id}" data-goto="${h.id}" data-anchor="${h.a}"><b>${esc(h.t)}</b><span class="where">${esc([h.k,...h.w].join("／"))}</span><p>${mark(h.x)}</p></a>`).join(""):`<p class="small">該当なし。別の言い方でもお試しください。</p>`);
+}
+let mode="both"; try{ mode=localStorage.getItem("hg-mode")||"both" }catch(e){} if(!MODES.some(m=>m[0]===mode)) mode="both"; document.body.dataset.mode=mode;
+$("#hint").innerHTML="例："+EX.map(x=>`<button type="button" data-q="${x}">${x}</button>`).join("");
+const closeNav=()=>{ $("#nav").classList.remove("open"); $("#navbtn").setAttribute("aria-expanded","false"); $("#navbtn").textContent="目次を開く" };
+const openNav=()=>{ $("#nav").classList.add("open"); $("#navbtn").setAttribute("aria-expanded","true"); $("#navbtn").textContent="目次を閉じる" };
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest("[data-q],[data-goto],[data-mode],[data-tab]"); if(!t) return;
+  if(t.dataset.q){ $("#q").value=t.dataset.q; search(t.dataset.q); closeNav(); scrollTo(0,0); return }
+  if(t.dataset.tab){ setTab(t.dataset.tab); if(t.dataset.tab==="memo"){ cur="memos"; render("memos") } else openNav(); return }
+  if(t.dataset.mode&&t.tagName==="BUTTON"){ mode=t.dataset.mode; document.body.dataset.mode=mode; try{ localStorage.setItem("hg-mode",mode) }catch(e){} document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode)); return }
+  if(t.dataset.goto){ ev.preventDefault(); go(t.dataset.goto,t.dataset.anchor) }
+});
+function go(id,a){ history.replaceState(null,"","#"+id); render(id); closeNav(); requestAnimationFrame(()=>{ const el=(a&&document.getElementById(a))||$("#page"); el.style.scrollMarginTop=(document.querySelector("header").offsetHeight+12)+"px"; el.scrollIntoView() }) }
+$("#q").addEventListener("input",e=>search(e.target.value));
+KKMemo.init({app:"hogi",title:"方伎雑誌",lsKey:"hg-memo",page:"#page",fab:false,pageInfo:()=>null,order:()=>D.map(e=>e.id),goto:go,
+  onCount:n=>{ $("#memotab").textContent=n?`メモ（${n}）`:"メモ" }, onChange:()=>{ if(tab==="memo") $("#nav").innerHTML=navHTML() }});
+$("#navbtn").addEventListener("click",()=>$("#nav").classList.contains("open")?closeNav():openNav());
+window.addEventListener("hashchange",()=>render(location.hash.slice(1)));
+setTab("wa"); render(location.hash.slice(1)||D[0].id);
+</script>
