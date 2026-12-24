@@ -5,7 +5,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 # 旧字→新字。足りない字は「差」に出るので、ここに足す
 MAP = dict(x.split(':') for x in '''醫:医 藥:薬 詳:詳 効:効 變:変 來:来 氣:気 晋:晋 劑:剤 雜:雑 搜:捜 讀:読 徵:徴 實:実 歴:歴 歷:歴 驗:験 斷:断 說:説 據:拠 追:追 廣:広 應:応 擧:挙 舉:挙 專:専 從:従 雖:雖 讓:譲 臺:台 虚:虚 虛:虚 邊:辺 衞:衛 瘦:痩 黒:黒 黑:黒 滿:満 胎:胎 每:毎 脉:脈 數:数 勞:労 辭:辞 陷:陥 蟲:虫 悅:悦 鷓:鷓 攜:携 覺:覚 澤:沢 臥:臥 狀:状 餘:余 萬:万 兒:児 處:処 屬:属 當:当 圓:円 歸:帰 豐:豊 亂:乱 聲:声 會:会 黃:黄 學:学 鐵:鉄 帶:帯 發:発 條:条'''.split())
 def norm(s, gen=False):
-    s = re.sub(r'（[^）]*）', '', s).replace('ヿ', 'コト').replace('コヽ', 'ココ').replace('ヅヽ', 'ヅツ').replace('モ', 'トモ')
+    s = re.sub(r'（[^）]*）', '', s).replace('ヿ', 'コト').replace('コヽ', 'ココ').replace('ヅヽ', 'ヅツ').replace('𪜈', 'トモ')
     s = ''.join(MAP.get(c, c) for c in s)
     s = ''.join(chr(ord(c) - 0x60) if 'ァ' <= c <= 'ヶ' else c for c in s).replace('っ', 'つ')
     return re.sub(r'[、。「」『』／・｜\s]', '', s)
