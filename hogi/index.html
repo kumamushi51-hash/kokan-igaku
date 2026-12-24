@@ -428,7 +428,7 @@ window.HOGI_DATA=(window.HOGI_DATA||[]).concat([
   yaku:"病症を診て取ることは、実に難しい。そのうえ、病症を診て取ることができても、処方がうまく命中しなければ、やはり病は治らない。当たらない処方で病を治そうとするのは、小さな刃物一つ身につけずに敵陣へ入るようなものである。どうして敵の首を取ることができようか。",
   gochu:[["寸鉄","小さな刃物、わずかな武器"]] },
 
-{ id:"v1-k27L1", vol:1, koma:["27L","29R"], title:"三年寝たきりの少年の疳労", kind:"治験", mihon:true,
+{ id:"v1-k27L1", vol:1, koma:["27L","29R"], title:"三年寝たきりの少年の疳労", kind:"治験",
   kanja:"小西久兵衛の息子、14〜15歳",
   fang:[{n:"小陥胸湯合四逆散",link:[["小陥胸湯","shokankyoto"],["四逆散","shigyakusan"]]},{n:"䗪虫丸",role:"兼用（毎日五分ずつ）"},{n:"鷓鴣菜湯",role:"途中で数日"}],
   keika:[["発症〜","三年間寝たきり。薬も祈祷も効かず、悪化"],["初診","小陥胸湯合四逆散に䗪虫丸を兼用 → 汚物を混じえて毎日二、三行通じ、食が少し進む"],["冬〜春","前方を続け、その間に数日、鷓鴣菜湯 → 回虫が数匹下る。腹痛が止み、腹満・攣急も和らぐ。自分で厠に行ける"],["半年余り","ほぼ思うように動ける。父と銭湯に行く"],["初秋","服薬を終える"]],
@@ -546,14 +546,14 @@ function about(){ return `<div class="page"><h2>凡例</h2><section><h3>この�
 <li><b>見出し・種類・症状・方剤の索引</b>：原本にはなく、このアプリで付けたものです。症状は現代のことばに言い換えています。</li>
 <li><b>コマ</b>：国立国会図書館デジタルコレクションの画像番号（1コマ＝見開き、R＝右頁、L＝左頁）。押すと原本画像が開きます。</li>
 <li><b>要確認</b>：判読や解釈に迷った点です。</li><li><b>メモ</b>：原文・現代語訳の段をタップすると、その下にメモを書けます。</li></ul></section>
-<section><h3>現在の収録</h3><p>試作版です。巻一の冒頭5話と、治験の見本として1話（巻一・廿丁）を収めています。</p></section></div>` }
+<section><h3>現在の収録</h3><p>作業中です。現在 ${D.length}話（治験 ${D.filter(e=>e.kind==="治験").length}話）：${[1,2,3].map(v=>"巻"+KAN[v]+" "+D.filter(e=>e.vol===v).length+"話").join("、")}。</p></section></div>` }
 const MODES=[["both","原文＋訳"],["kaki","原文"],["yaku","現代語訳"]];
 function render(id){
   if(id==="memos"){ cur=id; setTab("memo"); KKMemo.renderList($("#page")); return }
   if(id==="about"){ cur=id; on(); $("#page").innerHTML=about(); return }
   const i=Math.max(0,D.findIndex(x=>x.id===id)), e=D[i]; if(!e) return; cur=e.id; on();
   const T=e.title, I=e.id, g=e.gen.split("\n"), y=e.yaku.split("\n");
-  let h=`<div class="page"><div><span class="badge">${esc(e.kind)}</span>${e.mihon?`<span class="badge m">治験の見本</span>`:""}</div><h2>${esc(T)}</h2><div class="meta">巻${KAN[e.vol]}　原本：${koma(e.vol,e.koma[0])}${e.koma[1]!==e.koma[0]?"〜"+koma(e.vol,e.koma[1]):""}</div>`;
+  let h=`<div class="page"><div><span class="badge">${esc(e.kind)}</span></div><h2>${esc(T)}</h2><div class="meta">巻${KAN[e.vol]}　原本：${koma(e.vol,e.koma[0])}${e.koma[1]!==e.koma[0]?"〜"+koma(e.vol,e.koma[1]):""}</div>`;
   h+=`<div class="tags">${(e.tags||[]).map(t=>`<button class="tag" data-q="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
   if(e.kind==="治験"){ h+=`<section class="box"><h3>要点</h3><dl class="sum">${e.kanja?`<dt>患者</dt><dd>${esc(e.kanja)}</dd>`:""}`+
     `<dt>処方</dt><dd>${(e.fang||[]).map(f=>`<div><b>${esc(f.n)}</b>${f.role?`　<span class="small">${esc(f.role)}</span>`:""}${(f.link||[]).map(([n,x])=>`　<a class="fl" href="../ruijuho/#${x}">類聚方広義「${esc(n)}」</a>`).join("")}</div>`).join("")}</dd>`+
@@ -605,13 +605,13 @@ setTab("wa"); render(location.hash.slice(1)||D[0].id);
 </script>
 
 <script>
-const APP_VER="202612232355";
+const APP_VER="202612240007";
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}))}
 // ホーム画面アプリは閉じても裏で残り再読込されないため、表示に戻るたびに新しい版を確認する
 function kkCheck(){if(!navigator.onLine)return;fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/<!-- version ([0-9]+) -->/);if(m&&m[1]!==APP_VER){if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(g=>g&&g.update());location.reload();}}).catch(()=>{})}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")kkCheck()});
 window.addEventListener("load",()=>setTimeout(kkCheck,1500));
 </script>
-<!-- version 202612232355 -->
+<!-- version 202612240007 -->
 </body>
 </html>
