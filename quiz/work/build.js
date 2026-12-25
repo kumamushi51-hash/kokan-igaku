@@ -92,7 +92,7 @@ for (const e of sEntries) {
   // 主条文（書き下し文）→ 方剤（知識）。利用者の指定で、古典の文は書き下し文で出す
   if (clean(d.kaki).replace(/[^\u3400-\u9fffぁ-ん]/g, '').length >= 20) {
     const m = mask(d.kaki, e.names);
-    if (m.includes('○○') && !leaks(m, e.names)) {
+    if (m.includes('○○') && !leaks(m, e.names) && m.replace(/[^\u3400-\u9fffぁ-ん]/g, '').replace(/之を主る|これを主る|宜しく|に宜し/g, '').length >= 18) {
       const ds = distractors(pool, e, 3);
       add({ ...base, id: 'S-gen-' + e.dk, cat: 'know', type: '条文から方剤', q: `次の条文（○○が方剤名）の方剤は？`, clue: cut(m, 150), choices: [e.name, ...ds], expl: `${d.genmonSect ? d.genmonSect + '：' : ''}${clean(d.kaki)}` });
     }
