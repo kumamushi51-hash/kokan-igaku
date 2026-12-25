@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#7a3e26">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="古典クイズ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>漢方古典クイズ</title>
+<style>
+:root{--bg:#f4efe7;--card:#fff;--ink:#2b241e;--sub:#6e635a;--line:#e2d8ca;--acc:#7a3e26;--acc2:#f6e9df;--ok:#2f7a4f;--ng:#b23b2c;
+  --shokan:#3d3121;--kinki:#5a4a7a;--ruiju:#8a5a2b;--fukusho:#4f6f3a;--kokan:#2f5f6f;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--acc);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+header h1{margin:0;font-size:17px;font-weight:600;letter-spacing:.06em;flex:1}
+header button{border:1px solid #fff8;background:transparent;color:#fff;border-radius:8px;padding:4px 10px;font-size:13px}
+main{max-width:720px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 10px;color:var(--acc)}
+.note{font-size:12px;color:var(--sub)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font-size:14px;cursor:pointer;user-select:none}
+.opt.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{margin:10px 0}
+.row>.lb{font-size:13px;color:var(--sub);margin-bottom:6px}
+.btn{display:block;width:100%;border:0;background:var(--acc);color:#fff;border-radius:10px;padding:13px;font-size:16px;font-weight:600;cursor:pointer;margin-top:8px}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn:disabled{opacity:.4}
+.bar{height:8px;background:var(--acc2);border-radius:4px;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;background:var(--acc)}
+.st{display:grid;grid-template-columns:6em 1fr 5.5em;gap:6px 8px;align-items:center;font-size:13px}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);margin-bottom:10px}
+.tag{display:inline-block;font-size:11px;color:#fff;border-radius:4px;padding:1px 6px;margin-right:4px;vertical-align:2px}
+.tag.cat{background:#9a8a7a}
+.qtext{font-size:17px;font-weight:600;margin:8px 0}
+.clue{background:#faf6f0;border-left:4px solid var(--acc);border-radius:6px;padding:10px 12px;margin:10px 0;font-size:15px;white-space:pre-wrap}
+.qimg{display:block;max-width:100%;max-height:52vh;margin:10px auto;border-radius:8px;border:1px solid var(--line)}
+.ch{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:16px;cursor:pointer;color:var(--ink)}
+.ch.ok{background:#e6f3ea;border-color:var(--ok);color:var(--ok);font-weight:600}
+.ch.ng{background:#f8e5e2;border-color:var(--ng);color:var(--ng)}
+.ch:disabled{cursor:default}
+.res{border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.res.ok{background:#e6f3ea}.res.ng{background:#f8e5e2}
+.res b{font-size:16px}
+.expl{margin-top:6px;font-size:14px;line-height:1.7}
+.link{display:inline-block;margin-top:8px;font-size:14px;color:var(--acc);border:1px solid var(--acc);border-radius:8px;padding:4px 10px;text-decoration:none}
+.sum li{margin:6px 0;font-size:14px;cursor:pointer}
+.sum .o{color:var(--ok);font-weight:700}.sum .x{color:var(--ng);font-weight:700}
+.big{font-size:34px;font-weight:700;color:var(--acc);text-align:center;margin:6px 0}
+</style>
+</head>
+<body>
+<header><h1>漢方古典クイズ</h1><button id="bHome" hidden>やめる</button></header>
+<main>
+
+<section id="vHome">
+  <div class="card">
+    <h2>出題の設定</h2>
+    <div class="row"><div class="lb">古典</div><div class="opts" id="oSrc"></div></div>
+    <div class="row"><div class="lb">分野</div><div class="opts" id="oCat">
+      <span class="opt on" data-v="both">臨床と知識</span><span class="opt" data-v="clin">臨床だけ</span><span class="opt" data-v="know">知識だけ</span></div></div>
+    <div class="row"><div class="lb">問題数</div><div class="opts" id="oNum">
+      <span class="opt" data-v="5">5問</span><span class="opt on" data-v="10">10問</span><span class="opt" data-v="20">20問</span><span class="opt" data-v="30">30問</span></div></div>
+    <div class="row"><div class="opts"><span class="opt" id="oExt">保険診療のエキス剤がある方剤だけ</span></div></div>
+    <div class="note" id="poolN"></div>
+    <button class="btn" id="bStart">はじめる</button>
+    <button class="btn ghost" id="bReview">間違えた問題を復習</button>
+  </div>
+  <div class="card">
+    <h2>成績</h2>
+    <div id="stats" class="st"></div>
+    <p class="note" id="statNote"></p>
+    <button class="btn ghost" id="bFig" style="font-size:14px;padding:9px">腹証図をオフライン用に保存</button>
+    <button class="btn ghost" id="bClear" style="font-size:14px;padding:9px">成績を消す</button>
+  </div>
+  <div class="card note">
+    問題は、傷寒論・金匱要略（先生作成のフローチャート）、類聚方広義、腹証奇覧、皇漢医学のデータから自動で作っています。答えのあとに解説と、原典のアプリへのリンクが出ます。
+    成績はこの端末の中だけに保存されます。<br>版：__VER__　全 <span id="nAll"></span> 問
+  </div>
+</section>
+
+<section id="vQuiz" hidden>
+  <div class="prog"><span id="pNo"></span><div class="bar"><i id="pBar"></i></div><span id="pOk"></span></div>
+  <div class="card" id="qCard"></div>
+</section>
+
+<section id="vEnd" hidden>
+  <div class="card">
+    <h2>結果</h2>
+    <div class="big" id="eScore"></div>
+    <ul class="sum" id="eList"></ul>
+    <button class="btn" id="bAgain">同じ設定でもう一度</button>
+    <button class="btn ghost" id="bEndReview">今回間違えた問題をもう一度</button>
+    <button class="btn ghost" id="bBack">はじめの画面へ</button>
+  </div>
+</section>
+</main>
+
+<script>
+/*__DATA__*/
+</script>
+<script>
+(function(){
+'use strict';
+const D=window.QZ, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SRC=D.src, SRCS=Object.keys(SRC);
+// ---- 成績（端末内のみ）
+const KEY='qz_v1';
+let REC={}; try{ REC=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ REC={}; }
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(REC)); }catch(e){} };
+const SETKEY='qz_set_v1';
+let SET={src:SRCS.slice(),cat:'both',num:10,ext:false}; try{ Object.assign(SET,JSON.parse(localStorage.getItem(SETKEY)||'{}')); }catch(e){}
+const saveSet=()=>{ try{ localStorage.setItem(SETKEY,JSON.stringify(SET)); }catch(e){} };
+
+// ---- 設定画面
+$('#oSrc').innerHTML=SRCS.map(s=>`<span class="opt ${SET.src.includes(s)?'on':''}" data-v="${s}">${SRC[s]}</span>`).join('');
+$$('#oSrc .opt').forEach(o=>o.onclick=()=>{ const v=o.dataset.v; const i=SET.src.indexOf(v); if(i>=0){ if(SET.src.length>1) SET.src.splice(i,1); } else SET.src.push(v); saveSet(); paintSet(); });
+$$('#oCat .opt').forEach(o=>o.onclick=()=>{ SET.cat=o.dataset.v; saveSet(); paintSet(); });
+$$('#oNum .opt').forEach(o=>o.onclick=()=>{ SET.num=+o.dataset.v; saveSet(); paintSet(); });
+$('#oExt').onclick=()=>{ SET.ext=!SET.ext; saveSet(); paintSet(); };
+function pool(){ return D.q.filter(q=>SET.src.includes(q.src)&&(SET.cat==='both'||q.cat===SET.cat)&&(!SET.ext||q.ext)); }
+function wrongs(){ return pool().filter(q=>REC[q.id]&&REC[q.id].lastOk===false); }
+function paintSet(){
+  $$('#oSrc .opt').forEach(o=>o.classList.toggle('on',SET.src.includes(o.dataset.v)));
+  $$('#oCat .opt').forEach(o=>o.classList.toggle('on',o.dataset.v===SET.cat));
+  $$('#oNum .opt').forEach(o=>o.classList.toggle('on',+o.dataset.v===SET.num));
+  $('#oExt').classList.toggle('on',SET.ext);
+  const p=pool(), w=wrongs(), seen=p.filter(q=>REC[q.id]).length;
+  $('#poolN').textContent=`この設定の問題：${p.length} 問（解いたことがある ${seen} 問、まだの問題を優先して出します）`;
+  $('#bReview').textContent=`間違えた問題を復習（${w.length} 問）`; $('#bReview').disabled=!w.length;
+  paintStats();
+}
+function paintStats(){
+  let h=''; let tot=0, ok=0;
+  for(const s of SRCS){ const qs=D.q.filter(q=>q.src===s); const done=qs.filter(q=>REC[q.id]); const good=done.filter(q=>REC[q.id].lastOk);
+    tot+=done.length; ok+=good.length;
+    h+=`<span>${SRC[s]}</span><div class="bar"><i style="width:${qs.length?100*good.length/qs.length:0}%"></i></div><span class="note">${good.length}/${qs.length}</span>`; }
+  $('#stats').innerHTML=h;
+  $('#statNote').textContent=tot?`解いた問題 ${tot} 問・直近で正解 ${ok} 問（棒は全問題のうち直近で正解した割合）`:'まだ解いた問題はありません。';
+}
+$('#bClear').onclick=()=>{ if(confirm('この端末の成績をすべて消しますか？')){ REC={}; save(); paintSet(); } };
+$('#bFig').onclick=async()=>{
+  const imgs=[...new Set(D.q.filter(q=>q.img).map(q=>q.img))]; let n=0; $('#bFig').disabled=true;
+  for(const u of imgs){ try{ await fetch(u); n++; $('#bFig').textContent=`保存中… ${n}/${imgs.length}`; }catch(e){} }
+  $('#bFig').textContent=`腹証図を保存しました（${n}/${imgs.length}）`; $('#bFig').disabled=false;
+};
+
+// ---- 出題
+let RUN=null;
+function pick(list,n){
+  // まだ解いていない問題→前回間違えた問題→正解した問題（古いものから）の順に、少し混ぜて選ぶ
+  const score=q=>{ const r=REC[q.id]; if(!r) return Math.random(); if(r.lastOk===false) return 1+Math.random(); return 2+(r.last||0)/1e13+Math.random()*0.5; };
+  return list.map(q=>[score(q),q]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);
+}
+function start(list){
+  if(!list.length){ alert('この設定では問題がありません'); return; }
+  let qs;
+  if(SET.cat==='both' && !list.reviewMode){ const c=list.filter(q=>q.cat==='clin'), k=list.filter(q=>q.cat==='know'); const h=Math.ceil(SET.num/2);
+    qs=[...pick(c,h),...pick(k,SET.num-Math.min(h,c.length))].slice(0,SET.num); }
+  else qs=pick(list,SET.num);
+  qs=qs.sort(()=>Math.random()-.5);
+  RUN={qs,i:0,res:[]}; window.QZ_DIRTY=true;
+  show('vQuiz'); render();
+}
+function show(v){ ['vHome','vQuiz','vEnd'].forEach(x=>$('#'+x).hidden=x!==v); $('#bHome').hidden=v==='vHome'; window.scrollTo(0,0); if(v==='vHome') paintSet(); }
+function render(){
+  const q=RUN.qs[RUN.i];
+  $('#pNo').textContent=`${RUN.i+1} / ${RUN.qs.length}`; $('#pBar').style.width=(100*RUN.i/RUN.qs.length)+'%';
+  $('#pOk').textContent=`正解 ${RUN.res.filter(Boolean).length}`;
+  $('#qCard').innerHTML=`<div><span class="tag" style="background:var(--${q.src})">${SRC[q.src]}</span><span class="tag cat">${q.cat==='clin'?'臨床':'知識'}・${esc(q.type)}</span></div>
+    <div class="qtext">${esc(q.q)}</div>${q.clue?`<div class="clue">${esc(q.clue)}</div>`:''}${q.img?`<img class="qimg" src="${esc(q.img)}" alt="腹証図">`:''}
+    ${q.choices.map((c,i)=>`<button class="ch" data-i="${i}">${esc(c)}</button>`).join('')}<div id="after"></div>`;
+  $$('#qCard .ch').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+}
+function answer(i){
+  const q=RUN.qs[RUN.i], ok=i===q.ans;
+  $$('#qCard .ch').forEach((b,j)=>{ b.disabled=true; if(j===q.ans) b.classList.add('ok'); else if(j===i) b.classList.add('ng'); });
+  RUN.res.push(ok);
+  const r=REC[q.id]||{n:0,ok:0}; r.n++; if(ok) r.ok++; r.lastOk=ok; r.last=Date.now(); REC[q.id]=r; save();
+  const last=RUN.i===RUN.qs.length-1;
+  $('#after').innerHTML=`<div class="res ${ok?'ok':'ng'}"><b>${ok?'正解':'不正解'}</b>　答え：${esc(q.choices[q.ans])}
+    <div class="expl">${esc(q.expl)}</div>${q.link?`<a class="link" href="${esc(q.link.url)}" target="_blank" rel="noopener">${esc(q.link.app)}で確かめる ›</a>`:''}</div>
+    <button class="btn" id="bNext">${last?'結果を見る':'次の問題'}</button>`;
+  $('#bNext').onclick=()=>{ if(last) end(); else { RUN.i++; render(); window.scrollTo(0,0); } };
+  $('#bNext').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function end(){
+  const n=RUN.res.filter(Boolean).length; window.QZ_DIRTY=false;
+  $('#eScore').textContent=`${n} / ${RUN.qs.length}`;
+  $('#eList').innerHTML=RUN.qs.map((q,i)=>`<li data-i="${i}"><span class="${RUN.res[i]?'o':'x'}">${RUN.res[i]?'○':'×'}</span> ${esc(q.q)}${q.clue?'：'+esc(q.clue.slice(0,30))+(q.clue.length>30?'…':''):''} → <b>${esc(q.choices[q.ans])}</b></li>`).join('');
+  $$('#eList li').forEach(li=>li.onclick=()=>{ const q=RUN.qs[+li.dataset.i]; alert(`答え：${q.choices[q.ans]}\n\n${q.expl}`); });
+  $('#bEndReview').disabled=RUN.res.every(Boolean);
+  show('vEnd');
+}
+$('#bStart').onclick=()=>start(pool());
+$('#bReview').onclick=()=>{ const w=wrongs(); w.reviewMode=true; start(w); };
+$('#bAgain').onclick=()=>start(pool());
+$('#bEndReview').onclick=()=>{ const w=RUN.qs.filter((q,i)=>!RUN.res[i]); w.reviewMode=true; start(w); };
+$('#bBack').onclick=()=>show('vHome');
+$('#bHome').onclick=()=>{ if(RUN && RUN.res.length<RUN.qs.length && !confirm('途中でやめますか？（解いた問題の成績は残ります）')) return; window.QZ_DIRTY=false; show('vHome'); };
+$('#nAll').textContent=D.q.length;
+paintSet();
+
+// ---- オフライン（ホーム画面に追加して使う）と更新
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})); }
+function check(){ if(!navigator.onLine||window.QZ_DIRTY) return; fetch('index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/<!-- version ([0-9]+) -->/); if(m&&m[1]!=='__VER__'){ navigator.serviceWorker&&navigator.serviceWorker.getRegistration&&navigator.serviceWorker.getRegistration().then(g=>g&&g.update()); location.reload(); } }).catch(()=>{}); }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') check(); });
+window.addEventListener('load',()=>setTimeout(check,1500));
+})();
+</script>
+<!-- version __VER__ -->
+</body>
+</html>

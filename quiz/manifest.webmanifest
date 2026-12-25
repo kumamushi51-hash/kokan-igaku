@@ -1,0 +1,16 @@
+{
+  "name": "漢方古典クイズ（傷寒論・金匱要略・類聚方広義・腹証奇覧・皇漢医学）",
+  "short_name": "古典クイズ",
+  "description": "取り込んだ漢方古典から自動で作った問題で、臨床の要点と知識を復習する",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4efe7",
+  "theme_color": "#7a3e26",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
