@@ -26,7 +26,7 @@ function mask(text, names) {
   let s = N.kyu2shin(String(text || ''));
   const list = [...new Set(names.filter(Boolean).map(n => N.kyu2shin(n)))].sort((a, b) => b.length - a.length);
   for (const n of list) if (n.length >= 2) s = s.split(n).join('○○');
-  return s;
+  return s.replace(/○○\s*[（(][ぁ-んァ-ンー・\s]+[)）]/g, '○○');   // 方剤名のよみがなも伏せる
 }
 const leaks = (text, names) => names.some(n => n && n.length >= 2 && N.kyu2shin(text).includes(N.kyu2shin(n)));
 
