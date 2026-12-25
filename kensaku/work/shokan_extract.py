@@ -19,13 +19,21 @@ JS = r"""
   const T = el => el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '';
   // 方剤
   const books = {}; (window.BOOKS || BOOKS).forEach(b => books[b.id] = {book: b.book, chapter: b.chapter, short: b.short, tabs: b.tabs});
+  // 主条文の書き下し文（チャートの全訳解説 COMMENTARY。傷寒論は §番号、金匱要略は「篇-条」→ LAB2N で通し番号）
+  const kakiOf = sect => {
+    if (!sect || typeof COMMENTARY === 'undefined') return '';
+    const m = String(sect).match(/§(\d+)/); let n = m ? m[1] : null;
+    if (!n && typeof LAB2N !== 'undefined') { const lab = String(sect).trim().split(/[\s／・]/)[0]; if (LAB2N[lab]) n = String(LAB2N[lab]); }
+    const c = n && COMMENTARY[n]; if (!c || !c.kaki) return '';
+    const div = document.createElement('div'); div.innerHTML = c.kaki; return (div.textContent || '').replace(/\s+/g, ' ').trim();
+  };
   const db = {};
   for (const k of Object.keys(DB)) {
     const d = DB[k];
     db[k] = {name: d.name, alias: d.alias || '', book: d.book || [], sect: d.sect || '', tabname: d.tabname || '',
       shuchi: d.shuchi || '', cond: d.cond || '', kono: d.kono || '', genmon: d.genmon || '', genmonSect: d.genmonSect || '',
       extra: (d.extraGenmons || []).map(x => ({sect: x.sect, text: x.text})), kanbetsu: d.kanbetsu || '', modern: d.modern || '',
-      caution: d.caution || '', herbs: d.herbs || ''};
+      caution: d.caution || '', herbs: d.herbs || '', kaki: kakiOf(d.genmonSect)};
   }
   // フローチャート：パネルごとの方剤ノードと、その手前の分岐の見出し
   const flows = [];

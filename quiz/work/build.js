@@ -89,12 +89,12 @@ for (const e of sEntries) {
         expl: `${e.name}の鑑別：${clean(d.kanbetsu)}` });
     });
   }
-  // 原文（主条文）→ 方剤（知識）
-  if (clean(d.genmon).length >= 15) {
-    const m = mask(d.genmon, e.names);
+  // 主条文（書き下し文）→ 方剤（知識）。利用者の指定で、古典の文は書き下し文で出す
+  if (clean(d.kaki).replace(/[^\u3400-\u9fffぁ-ん]/g, '').length >= 20) {
+    const m = mask(d.kaki, e.names);
     if (m.includes('○○') && !leaks(m, e.names)) {
       const ds = distractors(pool, e, 3);
-      add({ ...base, id: 'S-gen-' + e.dk, cat: 'know', type: '条文から方剤', q: `次の条文（○○が方剤名）の方剤は？`, clue: cut(m, 140), choices: [e.name, ...ds], expl: `原文：${clean(d.genmon)}` });
+      add({ ...base, id: 'S-gen-' + e.dk, cat: 'know', type: '条文から方剤', q: `次の条文（○○が方剤名）の方剤は？`, clue: cut(m, 150), choices: [e.name, ...ds], expl: `${d.genmonSect ? d.genmonSect + '：' : ''}${clean(d.kaki)}` });
     }
   }
   // 方意（知識）

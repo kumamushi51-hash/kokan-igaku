@@ -213,7 +213,7 @@ textarea{width:100%;min-height:220px;font:15px/1.7 inherit;padding:10px;border:1
     <h3>傷寒論・金匱要略（傷）</h3>
     <ul class="note">
       <li>先生作成の「傷寒論・金匱要略 方剤選択フローチャート」から、各方剤の主証・主治・原文（主条文）と、フローチャートで方剤に至る分岐の条件を根拠に加えています（<span id="nChart"></span> 方剤）。</li>
-      <li>方剤を開くと、主証・原文・鑑別（鑑別の方剤名を押すとその方剤へ）・フローの道筋・現代の応用を表示し、チャートの該当方剤へ飛べます。</li>
+      <li>方剤を開くと、主証・条文（書き下し文）・鑑別（鑑別の方剤名を押すとその方剤へ）・フローの道筋・現代の応用を表示し、チャートの該当方剤へ飛べます。</li>
     </ul>
     <h3>症例報告（誌）</h3>
     <ul class="note">
@@ -465,7 +465,8 @@ function shoHTML(f){
   let h=`<div class="sho"><div class="row"><span class="bk S">傷</span><b>傷寒論・金匱要略</b> <span class="kbd">${esc((d.chapters||[]).join('・'))}</span></div>`;
   if(d.cond) h+=`<div class="row"><span class="lb">主証</span>${esc(d.cond)}</div>`;
   if(d.shuchi) h+=`<div class="row"><span class="lb">主治</span>${esc(d.shuchi)}</div>`;
-  if(d.genmon) h+=`<div class="row"><span class="lb">原文</span>${esc(d.genmon)}</div>`;
+  if(d.kaki) h+=`<div class="row"><span class="lb">条文</span>${esc(d.kaki)}${d.gsect?` <span class="kbd">（${esc(d.gsect)}）</span>`:''}</div>`;
+  else if(d.genmon) h+=`<div class="row"><span class="lb">原文</span>${esc(d.genmon)}</div>`;
   if(d.kanbetsu) h+=`<div class="row"><span class="lb">鑑別</span>${kbLink(d.kanbetsu)}</div>`;
   if(f.paths&&f.paths.length){ h+=`<div class="row"><span class="lb">フロー</span></div>`+f.paths.slice(0,4).map(p=>`<div class="path"><a href="${BOOKURL.S}#f=${encodeURIComponent(p.dk)}" target="_blank" rel="noopener">${esc(p.chap)}｜${esc(p.hdr)}</a>：${p.steps.map(esc).join(' › ')} → <b>${esc(p.name)}</b> ${esc(p.sect||'')}${p.cond?'（'+esc(p.cond)+'）':''}</div>`).join(''); }
   if(d.modern) h+=`<div class="row"><span class="lb">現代</span>${esc(d.modern)}</div>`;

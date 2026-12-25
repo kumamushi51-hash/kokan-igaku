@@ -114,7 +114,7 @@ if(CHART){
   for(const [dk,d] of Object.entries(CHART.db)){
     const key=resolve(d.name); keyOf[dk]=key; const f=get(key); nChart++;
     if(!f.books.S.some(x=>x.id===dk)) f.books.S.push({id:dk,title:d.name});
-    if(!f.sho) f.sho={name:d.name,cond:d.cond,shuchi:d.shuchi,genmon:d.genmon,sect:d.sect,kanbetsu:d.kanbetsu,modern:d.modern,kono:d.kono,
+    if(!f.sho) f.sho={name:d.name,cond:d.cond,shuchi:d.shuchi,genmon:d.genmon,kaki:d.kaki||'',gsect:d.genmonSect||'',sect:d.sect,kanbetsu:d.kanbetsu,modern:d.modern,kono:d.kono,
       chapters:[...new Set([].concat(d.book||[]).map(b=>CHART.books[b]?(CHART.books[b].book==='傷寒論'?CHART.books[b].short:CHART.books[b].chapter):b))]};
     if(!f.herbs && d.herbs) f.herbs=d.herbs;
     const add=(text,kind,only)=>{ if(!text) return; for(const sp of mapText(text)){ if(only&&!only(sp.fid)) continue; addEv(f,sp.fid,['S',dk,kind,text.length>60?text.slice(Math.max(0,sp.s-16),sp.e+16):text,sp.side||'']); } };
