@@ -1,5 +1,5 @@
 // 方伎雑誌：オフライン用 Service Worker
-const CACHE = "hogi-202612252253";
+const CACHE = "hogi-202612260348";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", e => {

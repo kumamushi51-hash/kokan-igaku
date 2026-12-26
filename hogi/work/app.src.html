@@ -244,7 +244,7 @@ function about(){ return `<div class="page"><h2>凡例</h2><section><h3>この�
 <li><b>見出し・種類・症状・方剤の索引</b>：原本にはなく、このアプリで付けたものです。症状は現代のことばに言い換えています。</li>
 <li><b>コマ</b>：国立国会図書館デジタルコレクションの画像番号（1コマ＝見開き、R＝右頁、L＝左頁）。押すと原本画像が開きます。</li>
 <li><b>要確認</b>：判読や解釈に迷った点です。</li><li><b>メモ</b>：原文・現代語訳の段をタップすると、その下にメモを書けます。</li></ul></section>
-<section><h3>現在の収録</h3><p>作業中です。現在 ${D.length}話（治験 ${D.filter(e=>e.kind==="治験").length}話）：${[1,2,3].map(v=>"巻"+KAN[v]+" "+D.filter(e=>e.vol===v).length+"話").join("、")}。</p></section></div>` }
+<section><h3>収録</h3><p>全3巻の本文と序・跋をすべて収めています。全${D.length}話（治験 ${D.filter(e=>e.kind==="治験").length}話）：${[1,2,3].map(v=>"巻"+KAN[v]+" "+D.filter(e=>e.vol===v).length+"話").join("、")}。</p></section></div>` }
 const MODES=[["both","原文＋訳"],["kaki","原文"],["yaku","現代語訳"]];
 function render(id){
   if(id==="memos"){ cur=id; setTab("memo"); KKMemo.renderList($("#page")); return }
