@@ -235,7 +235,7 @@ function navHTML(){
   else if(tab==="fang"){ h=groups(e=>(e.fang||[]).map(f=>f.n)).map(([k,es])=>`<h3>${esc(k)}</h3>`+es.map(link).join("")).join("")||`<p class="small">まだありません</p>` }
   else if(tab==="sho"){ h=`<h3>症状（治験）</h3>`+groups(e=>e.kind==="治験"?e.tags||[]:[]).map(([k,es])=>`<button type="button" class="g" data-q="${esc(k)}">${esc(k)} <small>${es.length}</small></button>`).join("") }
   else { let v=0; D.forEach(e=>{ if(e.vol!==v){ v=e.vol; h+=`<h3>巻${KAN[v]}</h3>` } h+=`<a href="#${e.id}" data-goto="${e.id}"><span class="no">${esc(e.kind)}</span>${esc(e.title)}</a>` }) }
-  return h+`<h3>このアプリについて</h3><a href="#about" data-goto="about">凡例</a>`;
+  return h+`<h3>このアプリについて</h3><a href="#about" data-goto="about">凡例</a><a href="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/" target="_blank" rel="noopener">リスニング（音声版）</a>`;
 }
 function setTab(t){ tab=t; $("#nav").innerHTML=navHTML(); document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab)); on() }
 function on(){ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.goto===cur)) }

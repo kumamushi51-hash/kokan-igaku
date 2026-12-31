@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """リスニング音声のポッドキャスト用フィード（feed.xml）とカバー画像（cover.jpg）を作る。
   python3 tools/podcast_feed.py fukusho   … fukusho/audio/feed.xml
+  python3 tools/podcast_feed.py hogi      … hogi/audio/feed.xml
   python3 tools/podcast_feed.py ruijuho   … ruijuho/audio/feed.xml
 各アプリの tts.py が index.html を書いたあとにも呼ぶ（音声を作り直すとフィードも更新される）。
 iPhone の Apple Podcasts で「URLで番組をフォロー」すると、CarPlay で順番に連続再生できる。
@@ -15,6 +16,9 @@ APPS = {
   "fukusho": dict(title="腹証奇覧 リスニング", author="稲葉文礼・和久田叔虎（現代語訳つき）",
                   desc="稲葉文礼『腹証奇覧』と和久田叔虎『腹証奇覧翼』の朗読。各項で腹証図の説明と腹証所見を読み、本文・頭注を現代語訳で読みます。図はアプリで見られます。",
                   sub="腹証図の説明・現代語訳", color=(63, 94, 58)),
+  "hogi": dict(title="方伎雑誌 リスニング", author="尾台榕堂（現代語訳）",
+               desc="尾台榕堂『方伎雑誌』全3巻の朗読。治験・医論・生薬の話などを、現代語訳で本書の順に読みます。",
+               sub="現代語訳", color=(91, 58, 107)),
   "ruijuho": dict(title="類聚方広義 リスニング", author="尾台榕堂（現代語訳つき）",
                   desc="尾台榕堂『類聚方広義』の朗読。条文の書き下し文と、現代語訳・頭注の現代語訳を続けて読みます。",
                   sub="書き下し文・現代語訳", color=(138, 90, 43)),
