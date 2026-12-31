@@ -1,0 +1,29 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>方伎雑誌 リスニング</title>
+<style>
+:root{--bg:#faf8f3;--fg:#2b2620;--sub:#7a6f62;--card:#fff;--line:#e5ded2;--acc:#8a5a2b}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1916;--fg:#ece6dc;--sub:#a59a8b;--card:#25221e;--line:#3a352e;--acc:#d7a46b}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.4rem;margin:.2em 0} p{color:var(--sub);font-size:.9rem;line-height:1.6}
+.rate{display:flex;gap:8px;margin:12px 0 18px;flex-wrap:wrap}
+.rate button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px}
+.rate button.on{border-color:var(--acc);color:var(--acc)}
+ul{list-style:none;padding:0;margin:0} li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.t{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:1.05rem} .t span{color:var(--sub);font-size:.85rem;white-space:nowrap}
+audio{width:100%} .pod code{word-break:break-all;user-select:all}
+</style></head><body><main>
+<h1>方伎雑誌 リスニング</h1>
+<p>見出しと現代語訳を、本書の順に読みます。短い話は、いくつかを1本にまとめています。1曲が終わると次へ進みます。原文・語注は<a href="../">アプリ</a>で見られます。</p>
+<p class="pod">車（CarPlay）などで続けて聞くには、iPhone の Podcast アプリでこの番組をフォローします：ライブラリ →（右上の …）→「URLで番組をフォロー」に次のURLを入れる。<br><code>https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/feed.xml</code></p>
+<div class="rate" id="rate"><button data-r="1.0">1.0倍</button><button data-r="1.25">1.25倍</button><button data-r="1.5">1.5倍</button><button data-r="2.0">2.0倍</button></div>
+<ul><li><div class="t">1　自序：国字の書とはいえ、みな心に悟り得た説<span>1分42秒</span></div><audio controls preload="none" src="001_v1-k03L1.mp3"></audio></li><li><div class="t">2　清水世信の序：風疾の後も志気ますます盛んな榕堂翁<span>3分36秒</span></div><audio controls preload="none" src="002_v1-k05L1.mp3"></audio></li><li><div class="t">3　医術の要は方意にあり<span>1分31秒</span></div><audio controls preload="none" src="003_v1-k08L1.mp3"></audio></li><li><div class="t">4　薬徴・類聚方・方極の三書を根拠とせよ<span>1分22秒</span></div><audio controls preload="none" src="004_v1-k09L1.mp3"></audio></li><li><div class="t">5　仲景の方は簡明、後世の方は多味<span>1分14秒</span></div><audio controls preload="none" src="005_v1-k10R1.mp3"></audio></li><li><div class="t">6–8　病の陰陽・表裏・寒熱・虚実を診る　ほか2話<span>1分55秒</span></div><audio controls preload="none" src="006_v1-k10L1.mp3"></audio></li><li><div class="t">9　症状が入り組んだときこそ、標本主客を見抜く<span>1分18秒</span></div><audio controls preload="none" src="009_v1-k11L1.mp3"></audio></li><li><div class="t">10　腹は生あるものの本、百病はここに根ざす<span>1分02秒</span></div><audio controls preload="none" src="010_v1-k12R1.mp3"></audio></li><li><div class="t">11　診察の順序：問診から、目・声・脈・舌、そして腹へ<span>1分16秒</span></div><audio controls preload="none" src="011_v1-k12L1.mp3"></audio></li><li><div class="t">12　東洞先生の診腹の法：腹診の手順<span>2分21秒</span></div><audio controls preload="none" src="012_v1-k13R1.mp3"></audio></li><li><div class="t">13–14　小便不通：カテーテルと利尿剤、そして腹証による下剤　ほか1話<span>1分43秒</span></div><audio controls preload="none" src="013_v1-k14R1.mp3"></audio></li><li><div class="t">15　腹診は十二か所：正しい姿勢と、誤った診かた<span>1分33秒</span></div><audio controls preload="none" src="015_v1-k15R1.mp3"></audio></li><li><div class="t">16　祖父の門人「規矩の都」の刺絡<span>2分12秒</span></div><audio controls preload="none" src="016_v1-k16R1.mp3"></audio></li><li><div class="t">17–19　大病に少量の薬では効かない　ほか2話<span>2分46秒</span></div><audio controls preload="none" src="017_v1-k17R1.mp3"></audio></li><li><div class="t">20　素問・霊枢は後世の偽作である<span>1分41秒</span></div><audio controls preload="none" src="020_v1-k18L1.mp3"></audio></li></ul>
+</main><script>
+const as=[...document.querySelectorAll('audio')];let r=1;
+try{r=parseFloat(localStorage.getItem('hg_rate'))||1}catch(e){}
+const bs=[...document.querySelectorAll('#rate button')];
+function setR(v){r=v;as.forEach(a=>a.playbackRate=r);bs.forEach(b=>b.classList.toggle('on',parseFloat(b.dataset.r)===r));try{localStorage.setItem('hg_rate',r)}catch(e){}}
+bs.forEach(b=>b.onclick=()=>setR(parseFloat(b.dataset.r)));setR(r);
+as.forEach((a,i)=>{a.onplay=()=>{a.playbackRate=r;as.forEach(o=>o!==a&&o.pause())};a.onended=()=>{if(as[i+1]){as[i+1].play()}}});
+</script></body></html>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel><title>方伎雑誌 リスニング</title><link>https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/</link><language>ja</language>
+<atom:link href="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/feed.xml" rel="self" type="application/rss+xml"/>
+<description>尾台榕堂『方伎雑誌』全3巻の朗読。治験・医論・生薬の話などを、現代語訳で本書の順に読みます。</description><itunes:summary>尾台榕堂『方伎雑誌』全3巻の朗読。治験・医論・生薬の話などを、現代語訳で本書の順に読みます。</itunes:summary>
+<itunes:author>尾台榕堂（現代語訳）</itunes:author><itunes:subtitle>現代語訳</itunes:subtitle>
+<itunes:image href="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/cover.jpg"/><image><url>https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/cover.jpg</url><title>方伎雑誌 リスニング</title><link>https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/</link></image>
+<itunes:type>serial</itunes:type><itunes:explicit>false</itunes:explicit><itunes:block>Yes</itunes:block>
+<itunes:category text="Education"/>
+<item><title>001 1　自序：国字の書とはいえ、みな心に悟り得た説</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/001_v1-k03L1.mp3" length="411661" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-001_v1-k03L1.mp3</guid><pubDate>Sun, 01 Nov 2026 01:00:00 +0000</pubDate>
+<itunes:episode>1</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:01:43</itunes:duration></item><item><title>002 2　清水世信の序：風疾の後も志気ますます盛んな榕堂翁</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/002_v1-k05L1.mp3" length="866806" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-002_v1-k05L1.mp3</guid><pubDate>Sun, 01 Nov 2026 02:00:00 +0000</pubDate>
+<itunes:episode>2</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:03:36</itunes:duration></item><item><title>003 3　医術の要は方意にあり</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/003_v1-k08L1.mp3" length="368140" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-003_v1-k08L1.mp3</guid><pubDate>Sun, 01 Nov 2026 03:00:00 +0000</pubDate>
+<itunes:episode>3</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:01:32</itunes:duration></item><item><title>004 4　薬徴・類聚方・方極の三書を根拠とせよ</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/004_v1-k09L1.mp3" length="329572" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-004_v1-k09L1.mp3</guid><pubDate>Sun, 01 Nov 2026 04:00:00 +0000</pubDate>
+<itunes:episode>4</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:01:22</itunes:duration></item><item><title>005 5　仲景の方は簡明、後世の方は多味</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/005_v1-k10R1.mp3" length="297019" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-005_v1-k10R1.mp3</guid><pubDate>Sun, 01 Nov 2026 05:00:00 +0000</pubDate>
+<itunes:episode>5</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:01:14</itunes:duration></item><item><title>006 6–8　病の陰陽・表裏・寒熱・虚実を診る　ほか2話</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/006_v1-k10L1.mp3" length="461007" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-006_v1-k10L1.mp3</guid><pubDate>Sun, 01 Nov 2026 06:00:00 +0000</pubDate>
+<itunes:episode>6</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:01:55</itunes:duration></item><item><title>007 9　症状が入り組んだときこそ、標本主客を見抜く</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/009_v1-k11L1.mp3" length="312685" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-009_v1-k11L1.mp3</guid><pubDate>Sun, 01 Nov 2026 07:00:00 +0000</pubDate>
+<itunes:episode>7</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:01:18</itunes:duration></item><item><title>008 10　腹は生あるものの本、百病はここに根ざす</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/010_v1-k12R1.mp3" length="249704" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-010_v1-k12R1.mp3</guid><pubDate>Sun, 01 Nov 2026 08:00:00 +0000</pubDate>
+<itunes:episode>8</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:01:02</itunes:duration></item><item><title>009 11　診察の順序：問診から、目・声・脈・舌、そして腹へ</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/011_v1-k12L1.mp3" length="307799" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-011_v1-k12L1.mp3</guid><pubDate>Sun, 01 Nov 2026 09:00:00 +0000</pubDate>
+<itunes:episode>9</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:01:17</itunes:duration></item><item><title>010 12　東洞先生の診腹の法：腹診の手順</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/012_v1-k13R1.mp3" length="567932" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-012_v1-k13R1.mp3</guid><pubDate>Sun, 01 Nov 2026 10:00:00 +0000</pubDate>
+<itunes:episode>10</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:02:22</itunes:duration></item><item><title>011 13–14　小便不通：カテーテルと利尿剤、そして腹証による下剤　ほか1話</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/013_v1-k14R1.mp3" length="415340" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-013_v1-k14R1.mp3</guid><pubDate>Sun, 01 Nov 2026 11:00:00 +0000</pubDate>
+<itunes:episode>11</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:01:44</itunes:duration></item><item><title>012 15　腹診は十二か所：正しい姿勢と、誤った診かた</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/015_v1-k15R1.mp3" length="376238" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-015_v1-k15R1.mp3</guid><pubDate>Sun, 01 Nov 2026 12:00:00 +0000</pubDate>
+<itunes:episode>12</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:01:34</itunes:duration></item><item><title>013 16　祖父の門人「規矩の都」の刺絡</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/016_v1-k16R1.mp3" length="531449" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-016_v1-k16R1.mp3</guid><pubDate>Sun, 01 Nov 2026 13:00:00 +0000</pubDate>
+<itunes:episode>13</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:02:13</itunes:duration></item><item><title>014 17–19　大病に少量の薬では効かない　ほか2話</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/017_v1-k17R1.mp3" length="664808" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-017_v1-k17R1.mp3</guid><pubDate>Sun, 01 Nov 2026 14:00:00 +0000</pubDate>
+<itunes:episode>14</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:02:46</itunes:duration></item><item><title>015 20　素問・霊枢は後世の偽作である</title>
+<enclosure url="https://kumamushi51-hash.github.io/kokan-igaku/hogi/audio/020_v1-k18L1.mp3" length="407705" type="audio/mpeg"/>
+<guid isPermaLink="false">hogi-020_v1-k18L1.mp3</guid><pubDate>Sun, 01 Nov 2026 15:00:00 +0000</pubDate>
+<itunes:episode>15</itunes:episode><itunes:episodeType>full</itunes:episodeType>
+<itunes:duration>0:01:42</itunes:duration></item>
+</channel></rss>
