@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # 続けて push したとき、待っている間に進んだ分も取り込む
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
